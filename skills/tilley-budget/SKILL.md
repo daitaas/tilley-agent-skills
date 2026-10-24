@@ -12,7 +12,7 @@ If `Budget_EnterpriseBudget_Search` is not in your tool list, stop and add the T
 - A budget figure enters the answer only after a Tilley tool returned it in this session. Name that tool.
 - An empty result means nothing matched those filters.
 - Call `GetLookupOptions` before commodity, type, practice, state, or county filters. Pass a value from that list exactly. Budget rows use `state_name` and `county_name` (the farm tools call the same place `location_state_name` and `location_county_name`).
-- Signed-in producer: omit `producer_token` and `agent_token`. Agent for a client: pass that client's producer GUID. Never send `""`.
+- Signed-in producer: omit `producer_token` and `agent_token`. Agent or broker: pass the client's `producer_token` from `Client_Search` (see `tilley-clients`) and leave `agent_token` unset. Never send `""`.
 - Only an Enterprise Budget with `status` active feeds insurance, marketing, and ARC/PLC.
 - Writes exist. Ask the user to confirm the exact change before `Budget_EnterpriseBudget_Update`, `Budget_CostOfProduction_Update`, `Budget_LineItem_Update`, or `Budget_LineItemDetail_Update`. For a new id, call `Util_NewGuid` first. On an update, pass the existing id from search.
 

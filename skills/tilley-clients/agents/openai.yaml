@@ -1,0 +1,3 @@
+interface:
+  display_name: "Tilley clients"
+  short_description: "Agent and broker clients, one client or the whole book"

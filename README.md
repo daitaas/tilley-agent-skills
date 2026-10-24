@@ -2,7 +2,7 @@
 
 Agent skills for [Tilley](https://www.farmtilley.com/) farms, marketing, crop insurance, budgets, and ARC/PLC.
 
-Each skill reads the signed-in account through the Tilley MCP and reports figures from that session. If a tool returns no rows, the skill says so.
+Each skill reads the signed-in account through the Tilley MCP and reports figures from that session. Agents and brokers read their clients the same way, one client at a time or the whole book at once. If a tool returns no rows, the skill says so.
 
 Works with **Cursor**, **Claude Code**, **Codex**, and any agent that reads `SKILL.md` files.
 
@@ -98,10 +98,12 @@ The skills in this repo call the producer server only. They do not call the admi
 
 ## Install the skills
 
+Unzip the download, then replace `path/to/tilley-agent-skills` below with the path to the unzipped folder.
+
 ### Cursor
 
 ```bash
-npx skills@latest add daitaas/tilley-agent-skills -a cursor
+npx skills@latest add path/to/tilley-agent-skills -a cursor
 ```
 
 A project install lands in `.agents/skills/`. Add `-g` to install into `~/.cursor/skills/` for every project.
@@ -109,7 +111,7 @@ A project install lands in `.agents/skills/`. Add `-g` to install into `~/.curso
 ### Codex and other agents
 
 ```bash
-npx skills@latest add daitaas/tilley-agent-skills
+npx skills@latest add path/to/tilley-agent-skills
 ```
 
 The installer asks which skills and which agents. Pass `-a codex`, `-a claude-code`, or `-a '*'` to skip the prompt.
@@ -119,7 +121,7 @@ The installer asks which skills and which agents. Pass `-a codex`, `-a claude-co
 Use the installer with `-a claude-code`, or the plugin (one or the other; both installs every skill twice):
 
 ```
-/plugin marketplace add daitaas/tilley-agent-skills
+/plugin marketplace add path/to/tilley-agent-skills
 /plugin install tilley-skills@daitaas
 ```
 
@@ -131,6 +133,7 @@ Copy a folder from `skills/` into `.cursor/skills/`, `.claude/skills/`, `.codex/
 
 All skills are **model-invoked**: the agent reaches for them when a question fits, and you can name them directly.
 
+- **[tilley-clients](./skills/tilley-clients/SKILL.md)**: For agents and brokers. Lists clients, resolves a client by name, and answers whole-book questions: marketing position, sales, trades waiting to post, and who plants a crop where.
 - **[tilley-farm](./skills/tilley-farm/SKILL.md)**: Farms, fields, tracts, crops, base acres, and yield history (APH). Search first, then select full rows.
 - **[tilley-marketing](./skills/tilley-marketing/SKILL.md)**: Crop profiles, grain sales, buyers, and position summary. Sale category stays as the row returned it (cash, HTA, basis, futures, OTC).
 - **[tilley-insurance](./skills/tilley-insurance/SKILL.md)**: The producer's plans, claims, scenarios, and stress tests, plus public RMA dates, offers, coverage levels, and summary of business.
@@ -145,7 +148,7 @@ Each skill carries the same contract:
 2. **Figures**: acres, yields, prices, elections, and ids appear in the answer only after a tool returned them. Name the tool.
 3. **Empty results**: "nothing matched those filters" is a valid answer.
 4. **Lookups**: call `GetLookupOptions` before any filter on commodity, type, practice, state, or county, and pass a returned value exactly. County lookup needs the full state name from `lookup=state_name`.
-5. **Scope**: for the signed-in producer, omit `producer_token` and `agent_token`. When acting for a client, pass that client's producer GUID. Never send an empty string.
+5. **Scope**: a signed-in producer omits `producer_token` and `agent_token`. An agent or broker gets each client's `producer_token` from `Client_Search` and passes it; only the whole-book tools listed in `tilley-clients` accept it omitted. Leave `agent_token` unset. Never send an empty string.
 6. **Missing server**: if the Tilley tools are absent, stop and add [the MCP server](#add-the-tilley-mcp). Do not answer a farm question from memory.
 
 `search_web` on the producer server is for public pages. It is not a source for the user's acres, sales, or elections.
@@ -159,7 +162,7 @@ These live on `https://mcp.farmtilley.com/` and have no skill of their own yet.
 | Documents | `Document_Search`, `DocumentDictionary_Search`, `DocumentContent_Search`, `Document_DocumentGetContent`, `Document_FileGetLink`, `Document_Transform_BaseAcres` |
 | ToTilley inbox | `Emails_Search`, `Emails_AttachmentFileGetLink` |
 | Mail to yourself | `SendEmail_GetMyAddress`, `SendEmail_Send` |
-| Account | `Member_Select`, `Member_Subscription_Search`, `Client_Search`, `Member_Payment_GetSessionUrl`, `Member_Invoices_Payment_GetSessionUrl`, `Member_Payment_GetPaymentLinkUrl`, `Member_Payment_GetReceiptUrl` |
+| Account | `Member_Select`, `Member_Subscription_Search`, `Member_Payment_GetSessionUrl`, `Member_Invoices_Payment_GetSessionUrl`, `Member_Payment_GetPaymentLinkUrl`, `Member_Payment_GetReceiptUrl` |
 | Quotes | `Futures` |
 | Soil | `SCN_Soybean_Risk_Calculator`, `soil_composition_lookup` |
 | Helpers | `GetLookupOptions`, `Util_NewGuid`, `code_interpreter` |
@@ -170,9 +173,10 @@ Farm, insurance, and marketing create/update tools are not advertised. Budget `*
 
 ```
 skills/
-  tilley-farm/
+  tilley-clients/
     SKILL.md
     agents/openai.yaml
+  tilley-farm/
   tilley-marketing/
   tilley-insurance/
   tilley-arc-plc/

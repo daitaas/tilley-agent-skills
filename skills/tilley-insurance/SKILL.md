@@ -13,7 +13,9 @@ If `Insurance_InsurancePlan_Search` is not in your tool list, stop and add the T
 - An empty result means nothing matched those filters.
 - Producer records and public RMA reference data are different. Say which one you used.
 - Call `GetLookupOptions` before filtering on commodity, type, practice, state, or county. Pass a value from that list exactly.
-- Signed-in producer: omit `producer_token` and `agent_token`. Agent for a client: pass that client's producer GUID. Never send `""`.
+- Signed-in producer: omit `producer_token` and `agent_token`. Agent or broker: pass the client's `producer_token` from `Client_Search` (see `tilley-clients`) and leave `agent_token` unset. Never send `""`.
+- `Insurance_InsurancePlan_Search` needs `crop_year`, or `insurance_scenario_id` for one saved scenario's plans. Its location filters work only as a full set (state, county, commodity, type, practice) or not at all. Without a scenario id, pass `status` active for the coverage in force; otherwise draft what-if scenarios are mixed in.
+- Plans appear only for practices in that year's Active Enterprise Budget. Before saying the producer has no coverage, check `Budget_EnterpriseBudget_Search` for an Active budget that year.
 - Insurance create and update tools are not on this server. Say so if the user asks to change a plan or scenario.
 
 ## Workflow
@@ -22,7 +24,8 @@ If `Insurance_InsurancePlan_Search` is not in your tool list, stop and add the T
 
 | They asked about | Call |
 | --- | --- |
-| Their plans | `Insurance_InsurancePlan_Search` |
+| Their plans | `Insurance_InsurancePlan_Search` with `crop_year` |
+| Plans in one saved scenario | `Insurance_InsuranceScenario_Select`, then `Insurance_InsurancePlan_Search` with that row's `id` as `insurance_scenario_id` |
 | Claims on a plan | `Insurance_InsurancePlanClaim_Search` |
 | Scenarios they saved | `Insurance_InsuranceScenario_Select` |
 | Stress-test results | `Insurance_StressTestResult_Search` |

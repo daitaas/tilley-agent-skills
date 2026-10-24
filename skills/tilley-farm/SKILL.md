@@ -12,8 +12,9 @@ If `Farms_ProducerFarm_Search` is not in your tool list, stop and add the Tilley
 - A farm fact enters the answer only after a Tilley tool returned it in this session. Name that tool.
 - An empty result means nothing matched those filters.
 - Call `GetLookupOptions` before filtering on `commodity_name`, `type_name`, `practice_name`, state, or county. Pass a value from that list exactly. County lookup requires `state_name` from `lookup=state_name`. Farm tools name the same strings `location_state_name` and `location_county_name`.
-- Signed-in producer: omit `producer_token` and `agent_token`. Agent for a client: pass that client's producer GUID. Never send `""`.
+- Signed-in producer: omit `producer_token` and `agent_token`. Agent or broker: pass the client's `producer_token` from `Client_Search` (see `tilley-clients`) and leave `agent_token` unset. Never send `""`.
 - `*_Search` is the short list. `tilley_*_Select` is the full row. Search first. Select when the user needs columns the search left out.
+- `Farms_ProducerFarmFieldCrop_Search` matches nothing when `commodity_name` or `producer_farm_field_id` is sent without `crop_year`.
 - Farm create and update tools are not on this server. Say so if the user asks to edit a farm.
 
 ## Workflow

@@ -13,7 +13,7 @@ If `ArcPlc_ProgramElection_Search` is not in your tool list, stop and add the Ti
 - An empty result means nothing matched those filters.
 - `ArcPlc_Calculate_Payments` is a scenario model. It does not read the producer's saved election. Say that when you use it.
 - Call `GetLookupOptions` before commodity, type, practice, state, or county filters. Pass a value from that list exactly. The calculator uses `location_state_name` and `location_county_name` for those lookup strings.
-- Signed-in producer: omit `producer_token` and `agent_token`. Agent for a client: pass that client's producer GUID. Never send `""`.
+- Signed-in producer: omit `producer_token` and `agent_token`. Agent or broker: pass the client's `producer_token` from `Client_Search` (see `tilley-clients`) and leave `agent_token` unset. Never send `""`.
 - Election and yield-override create/update tools are not on this server. Say so if the user asks to change an election.
 
 ## Workflow
