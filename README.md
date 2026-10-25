@@ -68,34 +68,6 @@ url = "https://mcp.farmtilley.com/"
 }
 ```
 
-### Tilley employees: admin MCP
-
-Employees only. Add this on your own agent. Do not add it for a customer.
-
-**https://admin-mcp.farmtilley.com/**
-
-Same pattern as the producer server: `POST /` requires an employee admin sign-in, and opening the URL in a browser shows the tool list. It is a different host. Producer tools stay on `https://mcp.farmtilley.com/`.
-
-```json
-{
-  "mcpServers": {
-    "tilley-admin": {
-      "url": "https://admin-mcp.farmtilley.com/"
-    }
-  }
-}
-```
-
-After an employee sign-in, that host adds three modules (19 tools):
-
-| Module | What it is for |
-| --- | --- |
-| `adhoc-sql` | Read-only SQL on Tilley catalogs. Start with `AdHocQuery_ChooseCatalog`, then `AdHocQuery_ExploreSchema`, then a query tool. |
-| `aip-pass` | AIP PASS vendor folders and raw file links: `AipPass_Vendor_Search`, `AipPass_Vendor_Summary`, `AipPass_Files_Search`, `AipPass_Files_FileGetDocumentLink`. |
-| `stripe` | Support lookups for charges, payment intents, checkout sessions, receipts, and refunds. Start with `Stripe_ChooseTask`. |
-
-The skills in this repo call the producer server only. They do not call the admin tools.
-
 ## Install the skills
 
 Unzip the download, then replace `path/to/tilley-agent-skills` below with the path to the unzipped folder.
