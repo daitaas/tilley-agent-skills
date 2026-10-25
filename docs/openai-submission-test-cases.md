@@ -9,7 +9,11 @@ Official fields: https://developers.openai.com/plugins/deploy/submission
 - Positive: `description`, `prompt`, `tools_triggered`, `expected_behavior`
 - Negative: `description`, `prompt` (put the refusal reason in `description`)
 
-This zip has the 5/3 cases. It does **not** have `review.demo_recording_url` (required for MCP review, separate from cases).
+This zip has the 5/3 cases and `review.demo_recording_url`:
+
+https://files.farmtilley.com/public/openai-plugin-testing.mp4
+
+Object is `s3://datanac-public-files/public/openai-plugin-testing.mp4` (no public ACL; CloudFront OAC serves it). Raw S3 URL is 403. Check the files.farmtilley.com URL signed out before submit.
 
 Run each case on the reviewer account in ChatGPT desktop, ChatGPT mobile, and Codex before submit.
 

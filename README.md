@@ -142,7 +142,7 @@ These live on `https://mcp.farmtilley.com/` and have no skill of their own yet.
 | Account | `member_select`, `member_subscription_search`, `member_payment_get_session_url`, `member_invoices_payment_get_session_url`, `member_payment_get_payment_link_url`, `member_payment_get_receipt_url` |
 | Helpers | `get_lookup_options`, `util_new_guid`, `code_interpreter` |
 
-Farm, insurance, and marketing create/update tools are not advertised. Budget `*_Update` tools are, and `tilley-budget` asks before it calls one.
+Farm, insurance, and marketing create/update tools are not advertised. Budget `*_update` tools are, and `tilley-budget` asks before it calls one.
 
 ## OpenAI plugin zip
 

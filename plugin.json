@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tilley",
-  "version": "1.0.2",
+  "version": "1.0.4",
   "description": "Farms, marketing, crop insurance, budgets, and ARC/PLC from the signed-in Tilley account.",
   "author": {
     "name": "DAITAAS",
@@ -17,7 +17,7 @@
       "interface": {
         "displayName": "Tilley",
         "shortDescription": "Farm finances in Tilley",
-        "longDescription": "Tilley is farm-management software for US growers and agents. This plugin reads the signed-in Tilley account: farms and planted acres, grain marketing position, crop insurance plans, enterprise budgets, and ARC/PLC elections. Numbers come from that account only. Sign in with your Tilley login when ChatGPT asks.\n\nSupport: letstalk@farmtilley.com, 1-800-823-5572, https://tilleyag.com/contact",
+        "longDescription": "Connect your Tilley account to see your farm's budget, insurance, government programs, and marketing. This plugin reads the signed-in Tilley account: farms and planted acres, grain marketing position, crop insurance plans, enterprise budgets, and ARC/PLC elections. Numbers come from that account only. Sign in with your Tilley login when ChatGPT asks.\n\nSupport: letstalk@farmtilley.com, 1-800-823-5572, https://tilleyag.com/contact",
         "developerName": "DAITAAS",
         "category": "Business & Operations",
         "capabilities": [
@@ -92,11 +92,12 @@
           ]
         },
         "commerce": true,
-        "commerce_description": "Members can open their existing Tilley billing checkout or receipt link. The plugin does not take card numbers or sell products in ChatGPT."
+        "commerce_description": "Members can open their existing Tilley billing checkout or receipt link. The plugin does not take card numbers or sell products in ChatGPT.",
+        "demo_recording_url": "https://files.farmtilley.com/public/openai-plugin-testing.mp4"
       },
       "publication": {
         "countries": ["US"],
-        "release_notes": "Initial public directory submission. Connect a Tilley account over MCP at https://mcp.farmtilley.com/. Skills cover farms, marketing, insurance, budgets, clients, and ARC/PLC."
+        "release_notes": "Initial public listing. Connect your Tilley account to see your farm's budget, insurance, government programs, and marketing."
       }
     }
   }

@@ -31,7 +31,6 @@ If `marketing_position_summary_search` is not in your tool list, stop and add th
 | Crop profiles | `marketing_crop_profile_search`, then `marketing_crop_profile_select` for full rows |
 | Their own transaction history | `marketing_user_transaction_history_search` |
 | Brokerage trades waiting to be posted (unposted by default) | `marketing_market_transaction_history_search` |
-
 `marketing_position_summary_search` needs the marketing year.
 
 **Done when** the matching tool has returned, or you have told the user the year is missing.
