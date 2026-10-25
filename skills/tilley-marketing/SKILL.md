@@ -1,7 +1,7 @@
 ---
 name: tilley-marketing
-description: Look up grain marketing in Tilley: crop profiles, sales and contracts, buyers, and position summary. Use when the user asks about cash sales, HTA, basis, futures contracts, buyers, or how much of the crop is sold.
-version: 2026-10-24
+description: Look up grain marketing in Tilley: crop profiles, sales and contracts, buyers, and position summary. Use when the user asks about cash sales, HTA, basis, their futures contracts, buyers, or how much of the crop is sold.
+version: 2026-10-25
 ---
 
 # Tilley marketing
@@ -17,7 +17,7 @@ If `Marketing_PositionSummary_Search` is not in your tool list, stop and add the
 - Signed-in producer: omit `producer_token` and `agent_token`. Agent or broker: pass the client's `producer_token` from `Client_Search` (see `tilley-clients`) and leave `agent_token` unset. Never send `""`.
 - `Marketing_PositionSummary_Search` takes production from the Active Enterprise Budget. Blank production means no Active budget for that year, not zero bushels.
 - Sale, buyer, and crop-profile create/update tools are not on this server. Say so if the user asks to book or edit a sale.
-- `Futures` is a quote. It is not the producer's position.
+- A board quote belongs to `tilley-futures`. A sale category named futures is the producer's contract, not that quote.
 
 ## Workflow
 
@@ -31,7 +31,6 @@ If `Marketing_PositionSummary_Search` is not in your tool list, stop and add the
 | Crop profiles | `Marketing_CropProfile_Search`, then `tilley_CropProfile_Select` for full rows |
 | Their own transaction history | `Marketing_UserTransactionHistory_Search` |
 | Brokerage trades waiting to be posted (unposted by default) | `Marketing_MarketTransactionHistory_Search` |
-| A futures or options quote | `Futures`, after `GetLookupOptions` for commodity, type, practice, state, and county |
 
 `Marketing_PositionSummary_Search` needs the marketing year.
 

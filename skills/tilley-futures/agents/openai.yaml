@@ -1,0 +1,3 @@
+interface:
+  display_name: "Tilley futures"
+  short_description: "Board last and close for projected and harvest"

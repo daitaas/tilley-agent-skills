@@ -1,7 +1,7 @@
 {
   "name": "tilley-skills",
   "version": "0.1.0",
-  "description": "Tilley agent skills for farms, marketing, insurance, budgets, ARC/PLC, and agent or broker client books. Figures come from the Tilley MCP in the current session.",
+  "description": "Tilley agent skills for farms, marketing, insurance, RMA dates and offers, futures quotes, SCN, budgets, ARC/PLC, and agent or broker client books. Figures come from the Tilley MCP in the current session.",
   "author": {
     "name": "daitaas",
     "url": "https://github.com/daitaas"
@@ -21,6 +21,10 @@
     "./skills/tilley-farm",
     "./skills/tilley-marketing",
     "./skills/tilley-insurance",
+    "./skills/tilley-rma-dates",
+    "./skills/tilley-rma-offers",
+    "./skills/tilley-futures",
+    "./skills/tilley-scn",
     "./skills/tilley-arc-plc",
     "./skills/tilley-budget"
   ]

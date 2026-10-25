@@ -9,7 +9,7 @@
     {
       "name": "tilley-skills",
       "source": "./",
-      "description": "Farms, marketing, insurance, budgets, ARC/PLC, and agent or broker client books grounded in the Tilley MCP.",
+      "description": "Farms, marketing, insurance, RMA dates and offers, futures quotes, SCN, budgets, ARC/PLC, and agent or broker client books grounded in the Tilley MCP.",
       "category": "productivity",
       "keywords": [
         "tilley",

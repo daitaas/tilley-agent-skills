@@ -1,7 +1,7 @@
 ---
 name: tilley-insurance
-description: Look up crop insurance in Tilley: the producer's plans, claims, scenarios, and stress tests, plus RMA dates, offers, coverage levels, and summary of business. Use when the user asks about insurance, coverage, premiums, claims, or RMA offers.
-version: 2026-10-24
+description: Look up the producer's crop insurance in Tilley: plans, claims, scenarios, stress tests, and RMA summary of business. Use when the user asks about their coverage, premiums on a saved plan, claims, or county loss experience.
+version: 2026-10-25
 ---
 
 # Tilley insurance
@@ -31,9 +31,6 @@ If `Insurance_InsurancePlan_Search` is not in your tool list, stop and add the T
 | Scenarios they saved | `Insurance_InsuranceScenario_Select` |
 | Stress-test results | `Insurance_StressTestResult_Search` |
 | Offers stored for them | `Insurance_InsuranceOffer_Select` |
-| Sales closing, end of insurance, or other dates | `Insurance_Dates` |
-| RMA actuarial offers | `RMA_ADM_Insurance_Offers` |
-| Coverage levels for an offer | `RMA_ADM_Insurance_Coverage_Levels` |
 | County or state loss experience for one year | `RMA_Summary_of_Business_by_Year` |
 | Loss experience across years | `RMA_Summary_of_Business` |
 | Cause of loss for one year | `RMA_Summary_of_Business_Cause_of_Loss_by_Year` |
@@ -45,6 +42,6 @@ If `Insurance_InsurancePlan_Search` is not in your tool list, stop and add the T
 
 Separate "your Tilley records" from "RMA reference". Put the tool name beside each block.
 
-The farm the policy sits on belongs to `tilley-farm`.
+The farm the policy sits on belongs to `tilley-farm`. Sales closing and other RMA dates belong to `tilley-rma-dates`. Public offers and coverage levels belong to `tilley-rma-offers`.
 
 **Done when** every number in the answer came from a tool result in this session.
