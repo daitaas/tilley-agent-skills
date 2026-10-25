@@ -1,7 +1,7 @@
 ---
 name: tilley-farm
 description: Look up a producer's farms, fields, tracts, crops, base acres, and yield history in Tilley. Use when the user asks about farms, fields, acres planted, crops on a farm, APH, or base acres.
-version: 2026-10-24
+version: 2026-10-25
 ---
 
 # Tilley farms
@@ -14,7 +14,7 @@ If `farms_producer_farm_search` is not in your tool list, stop and add the Tille
 - An empty result means nothing matched those filters.
 - Call `get_lookup_options` before filtering on `commodity_name`, `type_name`, `practice_name`, state, or county. Pass a value from that list exactly. County lookup requires `state_name` from `lookup=state_name`. Farm tools name the same strings `location_state_name` and `location_county_name`.
 - Signed-in producer: omit `producer_token` and `agent_token`. Agent or broker: pass the client's `producer_token` from `client_search` (see `tilley-clients`) and leave `agent_token` unset. Never send `""`.
-- `*_search` is the short list. `vault_*_select` is the full row. Search first. Select when the user needs columns the search left out.
+- `farms_*_search` is the short list. `vault_*_select` is the full row. Search first. Select when the user needs columns the search left out.
 - `farms_producer_farm_field_crop_search` matches nothing when `commodity_name` or `producer_farm_field_id` is sent without `crop_year`.
 - Farm create and update tools are not on this server. Say so if the user asks to edit a farm.
 

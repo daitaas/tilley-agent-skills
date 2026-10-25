@@ -6,7 +6,7 @@ Every skill in this repo is model-invoked: omit `disable-model-invocation` from 
 
 Every skill carries the grounding rule from `README.md`. Farm, sale, insurance, budget, and program figures come from Tilley MCP output in the current session. Change that rule in every skill and in `README.md` together.
 
-Tool names in skills must match the live Tilley MCP (`farms_producer_farm_search`, `get_lookup_options`, `arc_plc_calculate_payments`, and the rest listed in the README). Do not invent tool names. Farm, insurance, and marketing create/update tools are not advertised on the producer server. Budget `*_Update` tools are. A skill that writes must ask the user to confirm first.
+Tool names in skills must match the live Tilley MCP (`farms_producer_farm_search`, `get_lookup_options`, `arc_plc_calculate_payments`, and the rest listed in the README). Do not invent tool names. Farm, insurance, and marketing create/update tools are not advertised on the producer server. Budget `*_update` tools are. A skill that writes must ask the user to confirm first.
 
 Each `SKILL.md` stays under 500 lines and self-contained: no `../other-skill/` links. If two skills need the same rule, duplicate the few lines.
 

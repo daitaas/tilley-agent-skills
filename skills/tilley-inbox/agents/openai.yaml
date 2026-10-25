@@ -1,0 +1,3 @@
+interface:
+  display_name: "Tilley inbox"
+  short_description: "ToTilley messages and attachment downloads"

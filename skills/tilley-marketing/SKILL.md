@@ -1,7 +1,7 @@
 ---
 name: tilley-marketing
-description: Look up grain marketing in Tilley: crop profiles, sales and contracts, buyers, and position summary. Use when the user asks about cash sales, HTA, basis, futures contracts, buyers, or how much of the crop is sold.
-version: 2026-10-24
+description: Look up grain marketing in Tilley: crop profiles, sales and contracts, buyers, and position summary. Use when the user asks about cash sales, HTA, basis, their futures contracts, buyers, or how much of the crop is sold.
+version: 2026-10-25
 ---
 
 # Tilley marketing
@@ -17,7 +17,7 @@ If `marketing_position_summary_search` is not in your tool list, stop and add th
 - Signed-in producer: omit `producer_token` and `agent_token`. Agent or broker: pass the client's `producer_token` from `client_search` (see `tilley-clients`) and leave `agent_token` unset. Never send `""`.
 - `marketing_position_summary_search` takes production from the Active Enterprise Budget. Blank production means no Active budget for that year, not zero bushels.
 - Sale, buyer, and crop-profile create/update tools are not on this server. Say so if the user asks to book or edit a sale.
-- `futures` is a quote. It is not the producer's position.
+- A board quote belongs to `tilley-futures`. A sale category named futures is the producer's contract, not that quote.
 
 ## Workflow
 
@@ -31,8 +31,6 @@ If `marketing_position_summary_search` is not in your tool list, stop and add th
 | Crop profiles | `marketing_crop_profile_search`, then `marketing_crop_profile_select` for full rows |
 | Their own transaction history | `marketing_user_transaction_history_search` |
 | Brokerage trades waiting to be posted (unposted by default) | `marketing_market_transaction_history_search` |
-| A futures or options quote | `futures`, after `get_lookup_options` for commodity, type, practice, state, and county |
-
 `marketing_position_summary_search` needs the marketing year.
 
 **Done when** the matching tool has returned, or you have told the user the year is missing.

@@ -1,6 +1,6 @@
 # Tilley Agent Skills
 
-Agent skills for [Tilley](https://www.tilleyag.com/) farms, marketing, crop insurance, budgets, and ARC/PLC.
+Agent skills for [Tilley](https://www.tilleyag.com/) farms, marketing, crop insurance, RMA dates and offers, futures quotes, SCN, budgets, and ARC/PLC.
 
 Each skill reads the signed-in account through the Tilley MCP and reports figures from that session. Agents and brokers read their clients the same way, one client at a time or the whole book at once. If a tool returns no rows, the skill says so.
 
@@ -108,7 +108,13 @@ All skills are **model-invoked**: the agent reaches for them when a question fit
 - **[tilley-clients](./skills/tilley-clients/SKILL.md)**: For agents and brokers. Lists clients, resolves a client by name, and answers whole-book questions: marketing position, sales, trades waiting to post, and who plants a crop where.
 - **[tilley-farm](./skills/tilley-farm/SKILL.md)**: Farms, fields, tracts, crops, base acres, and yield history (APH). Search first, then select full rows.
 - **[tilley-marketing](./skills/tilley-marketing/SKILL.md)**: Crop profiles, grain sales, buyers, and position summary. Sale category stays as the row returned it (cash, HTA, basis, futures, OTC).
-- **[tilley-insurance](./skills/tilley-insurance/SKILL.md)**: The producer's plans, claims, scenarios, and stress tests, plus public RMA dates, offers, coverage levels, and summary of business.
+- **[tilley-insurance](./skills/tilley-insurance/SKILL.md)**: The producer's plans, claims, scenarios, and stress tests, plus RMA summary of business.
+- **[tilley-rma-dates](./skills/tilley-rma-dates/SKILL.md)**: RMA insurance calendar: sales closing, planting, and end of insurance.
+- **[tilley-rma-offers](./skills/tilley-rma-offers/SKILL.md)**: Public RMA offers and coverage levels for a county and crop.
+- **[tilley-futures](./skills/tilley-futures/SKILL.md)**: Futures board last and close for the projected and harvest contracts. One snapshot, not a trend.
+- **[tilley-scn](./skills/tilley-scn/SKILL.md)**: Soybean cyst nematode yield loss and profit loss. Price comes from `futures`.
+- **[tilley-financial-interview](./skills/tilley-financial-interview/SKILL.md)**: Financial-statement interview in the same schedule order as the web: cash through real estate, then confirmation.
+- **[tilley-inbox](./skills/tilley-inbox/SKILL.md)**: ToTilley inbox on the financial documents page: file name, message, created date, and attachment download.
 - **[tilley-arc-plc](./skills/tilley-arc-plc/SKILL.md)**: Program elections, base acres, county yield overrides, and the ARC-CO / PLC payment model.
 - **[tilley-budget](./skills/tilley-budget/SKILL.md)**: Enterprise budget, cost of production, line items, and line-item details. Asks before any budget write.
 
@@ -132,14 +138,11 @@ These live on `https://mcp.farmtilley.com/` and have no skill of their own yet.
 | Area | Tools |
 | --- | --- |
 | Documents | `document_search`, `document_dictionary_search`, `document_content_search`, `document_document_get_content`, `document_file_get_link`, `document_transform_base_acres` |
-| ToTilley inbox | `emails_search`, `emails_attachment_file_get_link` |
 | Mail to yourself | `send_email_get_my_address`, `send_email_send` |
 | Account | `member_select`, `member_subscription_search`, `member_payment_get_session_url`, `member_invoices_payment_get_session_url`, `member_payment_get_payment_link_url`, `member_payment_get_receipt_url` |
-| Quotes | `futures` |
-| Soil | `scn_soybean_risk_calculator`, `soil_composition_lookup` |
 | Helpers | `get_lookup_options`, `util_new_guid`, `code_interpreter` |
 
-Farm, insurance, and marketing create/update tools are not advertised. Budget `*_Update` tools are, and `tilley-budget` asks before it calls one.
+Farm, insurance, and marketing create/update tools are not advertised. Budget `*_update` tools are, and `tilley-budget` asks before it calls one.
 
 ## OpenAI plugin zip
 
@@ -168,6 +171,12 @@ skills/
   tilley-farm/
   tilley-marketing/
   tilley-insurance/
+  tilley-rma-dates/
+  tilley-rma-offers/
+  tilley-futures/
+  tilley-scn/
+  tilley-financial-interview/
+  tilley-inbox/
   tilley-arc-plc/
   tilley-budget/
 .claude-plugin/

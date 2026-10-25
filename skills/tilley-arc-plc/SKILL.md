@@ -1,7 +1,7 @@
 ---
 name: tilley-arc-plc
 description: Look up ARC/PLC program elections, base acres, county yield overrides, and ARC-CO or PLC payment estimates in Tilley. Use when the user asks about ARC, PLC, ARC-CO, program election, or farm-bill program payments.
-version: 2026-10-24
+version: 2026-10-25
 ---
 
 # Tilley ARC/PLC
