@@ -12,7 +12,7 @@ Check both pieces every time you read this file. Install whichever is missing. S
 
 **https://mcp.farmtilley.com/**
 
-**Done when** your tool list includes Tilley tools (for example `GetLookupOptions` or `AgentSkills_GetDownloadLink`).
+**Done when** your tool list includes Tilley tools (for example `get_lookup_options` or `agent_skills_get_download_link`).
 
 If those tools are already present, skip to step 2.
 
@@ -62,9 +62,9 @@ url = "https://mcp.farmtilley.com/"
 
 ## 2. Tilley AI skills
 
-**Done when** a `tilley-*` skill folder is installed and its `version` is not older than `last_modified` from `AgentSkills_GetDownloadLink`.
+**Done when** a `tilley-*` skill folder is installed and its `version` is not older than `last_modified` from `agent_skills_get_download_link`.
 
-You MUST call `AgentSkills_GetDownloadLink` to get `tilley-agent-skills.zip`. If the tool is not in your list, finish step 1, sign in, then call it.
+You MUST call `agent_skills_get_download_link` to get `tilley-agent-skills.zip`. If the tool is not in your list, finish step 1, sign in, then call it.
 
 If skills are already present, still call the tool. Compare `last_modified` to each installed `tilley-*` skill `version`. Reinstall when the zip is newer. `npx skills update` cannot see this zip.
 

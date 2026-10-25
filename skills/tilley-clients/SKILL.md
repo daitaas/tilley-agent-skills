@@ -6,22 +6,22 @@ version: 2026-10-24
 
 # Tilley clients (agents and brokers)
 
-If `Client_Search` is not in your tool list, stop and add the Tilley MCP at https://mcp.farmtilley.com/ (see the repo README). Then start at step 1.
+If `client_search` is not in your tool list, stop and add the Tilley MCP at https://mcp.farmtilley.com/ (see the repo README). Then start at step 1.
 
 ## Rules
 
 - A client, acre, sale, or position figure enters the answer only after a Tilley tool returned it in this session. Name that tool.
 - An empty result means nothing matched those filters.
-- Never ask the user for a GUID. Resolve a client name to its `producer_token` with `Client_Search`.
+- Never ask the user for a GUID. Resolve a client name to its `producer_token` with `client_search`.
 - Leave `agent_token` unset. The server uses the signed-in agent's own token. Never send `""`.
-- Call `GetLookupOptions` before filtering on commodity, type, practice, state, or county. Pass a value from that list exactly.
+- Call `get_lookup_options` before filtering on commodity, type, practice, state, or county. Pass a value from that list exactly.
 - Client record changes (farms, sales, plans, elections) are not on this server. Say so if the user asks to edit a client's records.
 
 ## Workflow
 
 ### 1. Clients
 
-Call `Client_Search` with no arguments. Each row has `producer_description` (name or business name, account number in parentheses) and `producer_token`.
+Call `client_search` with no arguments. Each row has `producer_description` (name or business name, account number in parentheses) and `producer_token`.
 
 If it errors asking for `agent_token`, the user is not an agent. Use the farm, marketing, insurance, budget, or ARC/PLC skill directly and omit `producer_token`.
 
@@ -33,12 +33,12 @@ Whole-book tools take no `producer_token` and return rows that carry the produce
 
 | They asked about | Call |
 | --- | --- |
-| Marketing position or % protected across clients | `Marketing_PositionSummary_Search` with the marketing `year` |
-| Sales and contracts across clients | `Marketing_Sale_Search`, usually with `crop_year` |
-| Brokerage trades waiting to be posted | `Marketing_MarketTransactionHistory_Search` |
-| Which clients plant a crop in a place | `Farms_ProducerFarmFieldCrop_Search` with `crop_year` and `commodity_name`, state and county optional |
+| Marketing position or % protected across clients | `marketing_position_summary_search` with the marketing `year` |
+| Sales and contracts across clients | `marketing_sale_select`, usually with `crop_year` |
+| Brokerage trades waiting to be posted | `marketing_market_transaction_history_search` |
+| Which clients plant a crop in a place | `farms_producer_farm_field_crop_search` with `crop_year` and `commodity_name`, state and county optional |
 
-Scope differs. `Marketing_Sale_Search` covers clients granted to this agent only. The other three also count agency mates' clients, so their totals can be larger.
+Scope differs. `marketing_sale_select` covers clients granted to this agent only. The other three also count agency mates' clients, so their totals can be larger.
 
 For one client, match the name from step 1, then pass that `producer_token` to the per-producer tool. Every tool not in the table above needs it. The farm, marketing, insurance, budget, and ARC/PLC skills name those tools.
 
@@ -49,9 +49,9 @@ For one client, match the name from step 1, then pass that `producer_token` to t
 | Symptom | Likely cause |
 | --- | --- |
 | A per-producer tool returned nothing | `producer_token` missing, or not this client's |
-| `Insurance_InsurancePlan_Search` returned nothing | a partial set of location filters, or that year's Enterprise Budget is not Active |
-| `Marketing_PositionSummary_Search` shows blank production | that client has no Active Enterprise Budget for the year |
-| `Farms_ProducerFarmFieldCrop_Search` returned nothing | `commodity_name` or `producer_farm_field_id` sent without `crop_year` |
+| `insurance_insurance_plan_search` returned nothing | a partial set of location filters, or that year's Enterprise Budget is not Active |
+| `marketing_position_summary_search` shows blank production | that client has no Active Enterprise Budget for the year |
+| `farms_producer_farm_field_crop_search` returned nothing | `commodity_name` or `producer_farm_field_id` sent without `crop_year` |
 | "Not authorized" for a client | no active grant covers that client for that module |
 
 Report the likely cause. Do not retry with guessed values.

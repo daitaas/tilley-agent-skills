@@ -119,8 +119,8 @@ Each skill carries the same contract:
 1. **Allowed sources**: Tilley MCP tool output from this session, and files already in the user's repository.
 2. **Figures**: acres, yields, prices, elections, and ids appear in the answer only after a tool returned them. Name the tool.
 3. **Empty results**: "nothing matched those filters" is a valid answer.
-4. **Lookups**: call `GetLookupOptions` before any filter on commodity, type, practice, state, or county, and pass a returned value exactly. County lookup needs the full state name from `lookup=state_name`.
-5. **Scope**: a signed-in producer omits `producer_token` and `agent_token`. An agent or broker gets each client's `producer_token` from `Client_Search` and passes it; only the whole-book tools listed in `tilley-clients` accept it omitted. Leave `agent_token` unset. Never send an empty string.
+4. **Lookups**: call `get_lookup_options` before any filter on commodity, type, practice, state, or county, and pass a returned value exactly. County lookup needs the full state name from `lookup=state_name`.
+5. **Scope**: a signed-in producer omits `producer_token` and `agent_token`. An agent or broker gets each client's `producer_token` from `client_search` and passes it; only the whole-book tools listed in `tilley-clients` accept it omitted. Leave `agent_token` unset. Never send an empty string.
 6. **Missing server**: if the Tilley tools are absent, stop and add [the MCP server](#add-the-tilley-mcp). Do not answer a farm question from memory.
 
 `search_web` on the producer server is for public pages. It is not a source for the user's acres, sales, or elections.
@@ -131,13 +131,13 @@ These live on `https://mcp.farmtilley.com/` and have no skill of their own yet.
 
 | Area | Tools |
 | --- | --- |
-| Documents | `Document_Search`, `DocumentDictionary_Search`, `DocumentContent_Search`, `Document_DocumentGetContent`, `Document_FileGetLink`, `Document_Transform_BaseAcres` |
-| ToTilley inbox | `Emails_Search`, `Emails_AttachmentFileGetLink` |
-| Mail to yourself | `SendEmail_GetMyAddress`, `SendEmail_Send` |
-| Account | `Member_Select`, `Member_Subscription_Search`, `Member_Payment_GetSessionUrl`, `Member_Invoices_Payment_GetSessionUrl`, `Member_Payment_GetPaymentLinkUrl`, `Member_Payment_GetReceiptUrl` |
-| Quotes | `Futures` |
-| Soil | `SCN_Soybean_Risk_Calculator`, `soil_composition_lookup` |
-| Helpers | `GetLookupOptions`, `Util_NewGuid`, `code_interpreter` |
+| Documents | `document_search`, `document_dictionary_search`, `document_content_search`, `document_document_get_content`, `document_file_get_link`, `document_transform_base_acres` |
+| ToTilley inbox | `emails_search`, `emails_attachment_file_get_link` |
+| Mail to yourself | `send_email_get_my_address`, `send_email_send` |
+| Account | `member_select`, `member_subscription_search`, `member_payment_get_session_url`, `member_invoices_payment_get_session_url`, `member_payment_get_payment_link_url`, `member_payment_get_receipt_url` |
+| Quotes | `futures` |
+| Soil | `scn_soybean_risk_calculator`, `soil_composition_lookup` |
+| Helpers | `get_lookup_options`, `util_new_guid`, `code_interpreter` |
 
 Farm, insurance, and marketing create/update tools are not advertised. Budget `*_Update` tools are, and `tilley-budget` asks before it calls one.
 
