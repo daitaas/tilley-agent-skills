@@ -27,7 +27,7 @@ Show my farms and planted acres for this crop year.
 
 **tools_triggered**
 
-Farms_ProducerFarm_Search, Farms_ProducerFarmFieldCrop_Search
+farms_producer_farm_search, farms_producer_farm_field_crop_search
 
 **expected_behavior**
 
@@ -45,7 +45,7 @@ Summarize my grain sales and remaining production.
 
 **tools_triggered**
 
-Marketing_PositionSummary_Search, Marketing_Sale_Select
+marketing_position_summary_search, marketing_sale_select
 
 **expected_behavior**
 
@@ -63,7 +63,7 @@ List my crop insurance plans and any open claims.
 
 **tools_triggered**
 
-Insurance_InsurancePlan_Search, Insurance_InsurancePlanClaim_Search
+insurance_insurance_plan_search, insurance_insurance_plan_claim_search
 
 **expected_behavior**
 
@@ -81,7 +81,7 @@ Show my active enterprise budgets and cost of production for this year.
 
 **tools_triggered**
 
-Budget_EnterpriseBudget_Search, Budget_CostOfProduction_Search
+budget_enterprise_budget_search, budget_cost_of_production_search
 
 **expected_behavior**
 
@@ -99,7 +99,7 @@ List my ARC/PLC program elections.
 
 **tools_triggered**
 
-ArcPlc_ProgramElection_Search
+arc_plc_program_election_search
 
 **expected_behavior**
 

@@ -25,6 +25,8 @@
     "./skills/tilley-rma-offers",
     "./skills/tilley-futures",
     "./skills/tilley-scn",
+    "./skills/tilley-financial-interview",
+    "./skills/tilley-inbox",
     "./skills/tilley-arc-plc",
     "./skills/tilley-budget"
   ]

@@ -48,31 +48,31 @@
             {
               "description": "List the signed-in producer's farms and planted acres for the current crop year.",
               "prompt": "Show my farms and planted acres for this crop year.",
-              "tools_triggered": "Farms_ProducerFarm_Search, Farms_ProducerFarmFieldCrop_Search",
+              "tools_triggered": "farms_producer_farm_search, farms_producer_farm_field_crop_search",
               "expected_behavior": "Return farms from the connected Tilley account and planted acres by crop for this crop year. Cite the tools. Do not invent farms or acres."
             },
             {
               "description": "Summarize grain sales and remaining production from marketing position.",
               "prompt": "Summarize my grain sales and remaining production.",
-              "tools_triggered": "Marketing_PositionSummary_Search, Marketing_Sale_Select",
+              "tools_triggered": "marketing_position_summary_search, marketing_sale_select",
               "expected_behavior": "Summarize sold and remaining production from the connected account. Cite the tools. Do not invent sales or bushels."
             },
             {
               "description": "List crop insurance plans and any open claims.",
               "prompt": "List my crop insurance plans and any open claims.",
-              "tools_triggered": "Insurance_InsurancePlan_Search, Insurance_InsurancePlanClaim_Search",
+              "tools_triggered": "insurance_insurance_plan_search, insurance_insurance_plan_claim_search",
               "expected_behavior": "List plans for the connected account and any matching claims. Cite the tools. Do not invent coverage or claim amounts."
             },
             {
               "description": "Show active enterprise budgets and cost of production.",
               "prompt": "Show my active enterprise budgets and cost of production for this year.",
-              "tools_triggered": "Budget_EnterpriseBudget_Search, Budget_CostOfProduction_Search",
+              "tools_triggered": "budget_enterprise_budget_search, budget_cost_of_production_search",
               "expected_behavior": "List active enterprise budgets and their cost-of-production rows from the connected account. Cite the tools. Do not invent costs."
             },
             {
               "description": "List ARC/PLC program elections.",
               "prompt": "List my ARC/PLC program elections.",
-              "tools_triggered": "ArcPlc_ProgramElection_Search",
+              "tools_triggered": "arc_plc_program_election_search",
               "expected_behavior": "List program elections from the connected account. Cite the tool. Do not invent elections or payment estimates."
             }
           ],
