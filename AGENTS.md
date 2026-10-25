@@ -13,3 +13,5 @@ Each `SKILL.md` stays under 500 lines and self-contained: no `../other-skill/` l
 No em dashes in prose anywhere in this repo. Rewrite with a comma, colon, period, parentheses, or a conjunction.
 
 Do not commit secrets, tokens, passwords, or client secrets.
+
+Root `plugin.json` and `mcp.json` are the OpenAI ChatGPT/Codex directory package. Keep the MCP URL `https://mcp.farmtilley.com/`. Do not put secrets in either file. Rebuild the zip with `Compress-Archive` as in the README (plugin.json, mcp.json, and `skills/` only).

@@ -1,6 +1,6 @@
 # Tilley Agent Skills
 
-Agent skills for [Tilley](https://www.farmtilley.com/) farms, marketing, crop insurance, budgets, and ARC/PLC.
+Agent skills for [Tilley](https://www.tilleyag.com/) farms, marketing, crop insurance, budgets, and ARC/PLC.
 
 Each skill reads the signed-in account through the Tilley MCP and reports figures from that session. Agents and brokers read their clients the same way, one client at a time or the whole book at once. If a tool returns no rows, the skill says so.
 
@@ -141,9 +141,26 @@ These live on `https://mcp.farmtilley.com/` and have no skill of their own yet.
 
 Farm, insurance, and marketing create/update tools are not advertised. Budget `*_Update` tools are, and `tilley-budget` asks before it calls one.
 
+## OpenAI plugin zip
+
+Root `plugin.json` and `mcp.json` are the ChatGPT / Codex directory package. MCP URL is `https://mcp.farmtilley.com/` (root `POST /`, not `/mcp`). Auth is OAuth DCR.
+
+```powershell
+$stage = Join-Path $env:TEMP "tilley-openai-plugin"
+if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+New-Item $stage -ItemType Directory | Out-Null
+Copy-Item plugin.json, mcp.json $stage
+Copy-Item skills $stage -Recurse
+Compress-Archive -Path (Join-Path $stage '*') -DestinationPath tilley-openai-plugin.zip -Force
+```
+
+Upload `tilley-openai-plugin.zip` at https://platform.openai.com/plugins as **With MCP**.
+
 ## Repository layout
 
 ```
+plugin.json            OpenAI / Agent Plugins manifest
+mcp.json               remote Tilley MCP (OAuth DCR)
 skills/
   tilley-clients/
     SKILL.md
