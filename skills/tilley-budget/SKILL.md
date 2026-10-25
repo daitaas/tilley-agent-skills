@@ -1,6 +1,7 @@
 ---
 name: tilley-budget
 description: Look up or update a Tilley enterprise budget: cost of production, line items, and line-item details. Use when the user asks about a budget, cost of production, input costs, or budget line items.
+version: 2026-10-24
 ---
 
 # Tilley budgets

@@ -1,6 +1,7 @@
 ---
 name: tilley-insurance
 description: Look up crop insurance in Tilley: the producer's plans, claims, scenarios, and stress tests, plus RMA dates, offers, coverage levels, and summary of business. Use when the user asks about insurance, coverage, premiums, claims, or RMA offers.
+version: 2026-10-24
 ---
 
 # Tilley insurance

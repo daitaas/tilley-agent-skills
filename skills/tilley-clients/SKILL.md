@@ -1,6 +1,7 @@
 ---
 name: tilley-clients
 description: Work across an agent's or broker's clients in Tilley. List clients, resolve a client by name, and answer whole-book questions such as marketing position, sales, trades waiting to post, and who plants a crop where. Use when the user is an agent or broker, or asks about my clients, my book, a client by name, which of my farmers, or a risk summary across clients.
+version: 2026-10-24
 ---
 
 # Tilley clients (agents and brokers)

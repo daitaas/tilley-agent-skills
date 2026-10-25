@@ -1,6 +1,7 @@
 ---
 name: tilley-marketing
 description: Look up grain marketing in Tilley: crop profiles, sales and contracts, buyers, and position summary. Use when the user asks about cash sales, HTA, basis, futures contracts, buyers, or how much of the crop is sold.
+version: 2026-10-24
 ---
 
 # Tilley marketing

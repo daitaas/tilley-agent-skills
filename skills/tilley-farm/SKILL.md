@@ -1,6 +1,7 @@
 ---
 name: tilley-farm
 description: Look up a producer's farms, fields, tracts, crops, base acres, and yield history in Tilley. Use when the user asks about farms, fields, acres planted, crops on a farm, APH, or base acres.
+version: 2026-10-24
 ---
 
 # Tilley farms

@@ -94,7 +94,7 @@ After an employee sign-in, that host adds three modules (19 tools):
 | `aip-pass` | AIP PASS vendor folders and raw file links: `AipPass_Vendor_Search`, `AipPass_Vendor_Summary`, `AipPass_Files_Search`, `AipPass_Files_FileGetDocumentLink`. |
 | `stripe` | Support lookups for charges, payment intents, checkout sessions, receipts, and refunds. Start with `Stripe_ChooseTask`. |
 
-The skills in this repo call the producer server only. They do not call the admin tools.
+The skills in this repo call the producer server only. They do not call the admin tools. Employee install skill: https://files.farmtilley.com/public/ADMIN-SKILLS.md.
 
 ## Install the skills
 
