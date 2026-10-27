@@ -28,6 +28,9 @@
     "./skills/tilley-financial-interview",
     "./skills/tilley-inbox",
     "./skills/tilley-arc-plc",
-    "./skills/tilley-budget"
+    "./skills/tilley-budget",
+    "./skills/extract-pdf",
+    "./skills/extract-word-docx",
+    "./skills/extract-excel"
   ]
 }
