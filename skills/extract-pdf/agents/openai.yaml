@@ -1,0 +1,3 @@
+interface:
+  display_name: "Extract PDF"
+  short_description: "PDF selectable text to Markdown"

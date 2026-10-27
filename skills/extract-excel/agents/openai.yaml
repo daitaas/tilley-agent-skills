@@ -1,0 +1,3 @@
+interface:
+  display_name: "Extract Excel"
+  short_description: "Excel workbook to TSV or Markdown"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Extract Word"
+  short_description: "Word DOCX body to Markdown"

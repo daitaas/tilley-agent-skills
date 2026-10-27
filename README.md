@@ -1,6 +1,6 @@
 # Tilley Agent Skills
 
-Agent skills for [Tilley](https://www.tilleyag.com/) farms, marketing, crop insurance, RMA dates and offers, futures quotes, SCN, budgets, and ARC/PLC.
+Agent skills for [Tilley](https://www.tilleyag.com/) farms, marketing, crop insurance, RMA dates and offers, futures quotes, SCN, budgets, and ARC/PLC, plus PDF, Word, and Excel transcription.
 
 Each skill reads the signed-in account through the Tilley MCP and reports figures from that session. Agents and brokers read their clients the same way, one client at a time or the whole book at once. If a tool returns no rows, the skill says so.
 
@@ -117,6 +117,9 @@ All skills are **model-invoked**: the agent reaches for them when a question fit
 - **[tilley-inbox](./skills/tilley-inbox/SKILL.md)**: ToTilley inbox on the financial documents page: file name, message, created date, and attachment download.
 - **[tilley-arc-plc](./skills/tilley-arc-plc/SKILL.md)**: Program elections, base acres, county yield overrides, and the ARC-CO / PLC payment model.
 - **[tilley-budget](./skills/tilley-budget/SKILL.md)**: Enterprise budget, cost of production, line items, and line-item details. Asks before any budget write.
+- **[extract-pdf](./skills/extract-pdf/SKILL.md)**: PDF selectable text to a page-preserving Markdown transcript.
+- **[extract-word-docx](./skills/extract-word-docx/SKILL.md)**: Word DOCX body to Markdown, with local OCR for embedded images.
+- **[extract-excel](./skills/extract-excel/SKILL.md)**: Excel workbook to TSV (data) or one Markdown file per sheet (notes).
 
 ## The grounding rule
 
@@ -179,6 +182,9 @@ skills/
   tilley-inbox/
   tilley-arc-plc/
   tilley-budget/
+  extract-pdf/
+  extract-word-docx/
+  extract-excel/
 .claude-plugin/
   plugin.json          Claude Code plugin manifest
   marketplace.json     this repo as its own marketplace
