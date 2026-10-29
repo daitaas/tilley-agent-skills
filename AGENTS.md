@@ -14,4 +14,6 @@ No em dashes in prose anywhere in this repo. Rewrite with a comma, colon, period
 
 Do not commit secrets, tokens, passwords, or client secrets.
 
-Root `plugin.json` and `mcp.json` are the OpenAI ChatGPT/Codex directory package. Keep the MCP URL `https://mcp.farmtilley.com/`. Do not put secrets in either file. Rebuild the zip with `Compress-Archive` as in the README (plugin.json, mcp.json, and `skills/` only).
+Root `plugin.json` and `mcp.json` are the OpenAI ChatGPT/Codex directory package. Keep the MCP URL `https://mcp.farmtilley.com/`. Do not put secrets in either file. Rebuild that directory zip with `Compress-Archive` as in the README (`plugin.json`, `mcp.json`, and `skills/` only) only when the user names OpenAI or the ChatGPT plugin.
+
+A request to publish the skills zip means the Cognito-gated object `s3://datanac-public-files/agent-skills/tilley-agent-skills.zip` (`git archive` of this repo, profile `zach-agent`, no public-read ACL). The admin pack is `s3://datanac-public-files/agent-skills/tilley-admin-agent-skills.zip`.
