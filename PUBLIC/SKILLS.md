@@ -1,6 +1,6 @@
 ---
 name: tilley-install-tools-and-skills
-description: "Use when starting Tilley in this agent: add the Tilley MCP and install the Tilley AI skills if either is missing."
+description: Use when starting Tilley in this agent, add the Tilley MCP and install the Tilley AI skills if either is missing.
 version: 2026-10-24
 ---
 

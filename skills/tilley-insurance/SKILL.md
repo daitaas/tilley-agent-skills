@@ -1,6 +1,6 @@
 ---
 name: tilley-insurance
-description: Look up the producer's crop insurance in Tilley: plans, claims, scenarios, stress tests, and RMA summary of business. Use when the user asks about their coverage, premiums on a saved plan, claims, or county loss experience.
+description: Look up the producer's crop insurance in Tilley, plans, claims, scenarios, stress tests, and RMA summary of business. Use when the user asks about their coverage, premiums on a saved plan, claims, or county loss experience.
 version: 2026-10-25
 ---
 
