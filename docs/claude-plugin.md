@@ -43,4 +43,4 @@ Before either submit, on your own account: Customize, Connectors, add `https://m
 
 Docs: https://claude.com/docs/plugins/submit and https://claude.com/docs/connectors/building/submission
 
-`.claude-plugin/plugin.json` sets `license` to `UNLICENSED`. `.mcp.json` points the plugin at `https://mcp.farmtilley.com/`. Submit the connector as well, with that same URL.
+`.claude-plugin/plugin.json` sets `license` to `CC-BY-4.0`. `.mcp.json` points the plugin at `https://mcp.farmtilley.com/`. Submit the connector as well, with that same URL.
