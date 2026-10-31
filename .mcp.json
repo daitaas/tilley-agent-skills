@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tilley": {
+      "type": "http",
+      "url": "https://mcp.farmtilley.com/"
+    }
+  }
+}

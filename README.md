@@ -162,11 +162,16 @@ Compress-Archive -Path (Join-Path $stage '*') -DestinationPath tilley-openai-plu
 
 Upload `tilley-openai-plugin.zip` at https://platform.openai.com/plugins as **With MCP**.
 
+## Claude plugin zip
+
+Separate object from the skills archive and from the OpenAI zip. Bundle, S3 key, and directory steps: [docs/claude-plugin.md](./docs/claude-plugin.md).
+
 ## Repository layout
 
 ```
 plugin.json            OpenAI / Agent Plugins manifest
-mcp.json               remote Tilley MCP (OAuth DCR)
+mcp.json               OpenAI remote Tilley MCP (OAuth DCR)
+.mcp.json              Claude plugin MCP URL
 skills/
   tilley-clients/
     SKILL.md
