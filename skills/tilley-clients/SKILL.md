@@ -1,7 +1,7 @@
 ---
 name: tilley-clients
 description: Work across an agent's or broker's clients in Tilley. List clients, resolve a client by name, and answer whole-book questions such as marketing position, sales, trades waiting to post, and who plants a crop where. Use when the user is an agent or broker, or asks about my clients, my book, a client by name, which of my farmers, or a risk summary across clients.
-version: 2026-10-25
+version: 2026-11-02
 ---
 
 # Tilley clients (agents and brokers)
@@ -10,6 +10,7 @@ If `client_search` is not in your tool list, stop and add the Tilley MCP at http
 
 ## Rules
 
+- A client is a producer linked to this agent by UserGrant. Prefer the word producer in other skills; use client here for the agent book.
 - A client, acre, sale, or position figure enters the answer only after a Tilley tool returned it in this session. Name that tool.
 - An empty result means nothing matched those filters.
 - Never ask the user for a GUID. Resolve a client name to its `producer_token` with `client_search`.
@@ -34,13 +35,13 @@ Whole-book tools take no `producer_token` and return rows that carry the produce
 | They asked about | Call |
 | --- | --- |
 | Marketing position or % protected across clients | `marketing_position_summary_search` with the marketing `year` |
-| Sales and contracts across clients | `marketing_sale_select`, usually with `crop_year` |
+| Sales and contracts across clients | `marketing_sale_search`, usually with `crop_year` |
 | Brokerage trades waiting to be posted | `marketing_market_transaction_history_search` |
 | Which clients plant a crop in a place | `farms_producer_farm_field_crop_search` with `crop_year` and `commodity_name`, state and county optional |
 
-Scope differs. `marketing_sale_select` covers clients granted to this agent only. The other three also count agency mates' clients, so their totals can be larger.
+Scope differs. `marketing_sale_search` covers UserGrant clients of this agent only. The other three also count agency mates' producers, so their totals can be larger.
 
-For one client, match the name from step 1, then pass that `producer_token` to the per-producer tool. Every tool not in the table above needs it. The farm, marketing, insurance, budget, and ARC/PLC skills name those tools.
+For one client, match the name from step 1, then pass that `producer_token` to the per-producer tool (including `marketing_sale_select` for that producer's contracts). Every tool not in the table above needs it. The farm, marketing, insurance, budget, and ARC/PLC skills name those tools.
 
 **Done when** each part of the question has a tool result, or you stopped on a name that matched no client or several clients.
 

@@ -1,7 +1,7 @@
 ---
 name: tilley-marketing
 description: Look up grain marketing in Tilley, crop profiles, sales and contracts, buyers, and position summary. Use when the user asks about cash sales, HTA, basis, their futures contracts, buyers, or how much of the crop is sold.
-version: 2026-10-25
+version: 2026-11-02
 ---
 
 # Tilley marketing
@@ -26,7 +26,8 @@ If `marketing_position_summary_search` is not in your tool list, stop and add th
 | They asked about | Call |
 | --- | --- |
 | What is sold, or the position | `marketing_position_summary_search` with the marketing year, then `marketing_position_summary_sales_by_category_search` |
-| Individual contracts | `marketing_sale_select` |
+| Individual contracts for one producer | `marketing_sale_select` |
+| Sales across an agent's book | `marketing_sale_search` (see `tilley-clients`) |
 | Buyers | `marketing_buyer_search` |
 | Crop profiles | `marketing_crop_profile_search`, then `marketing_crop_profile_select` for full rows |
 | Their own transaction history | `marketing_user_transaction_history_search` |
