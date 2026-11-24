@@ -142,7 +142,7 @@ These live on `https://mcp.farmtilley.com/` and have no skill of their own yet.
 | --- | --- |
 | Documents | `document_search`, `document_dictionary_search`, `document_content_search`, `document_document_get_content`, `document_file_get_link`, `document_transform_base_acres` |
 | Mail to yourself | `send_email_get_my_address`, `send_email_send` |
-| Account | `member_select`, `member_subscription_search`, `member_payment_get_session_url`, `member_invoices_payment_get_session_url`, `member_payment_get_payment_link_url`, `member_payment_get_receipt_url` |
+| Account | `member_select` |
 | Helpers | `get_lookup_options`, `util_new_guid`, `code_interpreter` |
 
 Farm, insurance, and marketing create/update tools are not advertised. Budget `*_update` tools are, and `tilley-budget` asks before it calls one.
