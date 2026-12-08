@@ -164,7 +164,7 @@ Upload `tilley-openai-plugin.zip` at https://platform.openai.com/plugins as **Wi
 
 ## Claude plugin zip
 
-Separate object from the skills archive and from the OpenAI zip. Bundle, S3 key, and directory steps: [docs/claude-plugin.md](./docs/claude-plugin.md).
+Separate object from the skills archive and from the OpenAI zip. Build with [docs/build-claude-plugin.ps1](./docs/build-claude-plugin.ps1) (fetches `origin/main`). S3 key and directory steps: [docs/claude-plugin.md](./docs/claude-plugin.md).
 
 ## Repository layout
 

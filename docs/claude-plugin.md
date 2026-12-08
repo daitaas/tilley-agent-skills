@@ -12,16 +12,10 @@ https://files.farmtilley.com/agent-skills/claude/tilley-plugin.zip
 
 Same Cognito gate as the skills archive (`agent-skills/*`). Profile `zach-agent`. No public-read ACL. Overwrite this key.
 
-From the repo root:
+From the repo root. The script fetches `origin/main` and archives that commit, so a dirty working tree is not what goes in the zip.
 
 ```powershell
-$stage = Join-Path $env:TEMP "tilley-claude-plugin"
-if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
-New-Item $stage -ItemType Directory | Out-Null
-Copy-Item .claude-plugin, .mcp.json, README.md $stage -Recurse
-Copy-Item skills $stage -Recurse
-Get-ChildItem $stage -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
-Compress-Archive -Path (Join-Path $stage '*') -DestinationPath tilley-claude-plugin.zip -Force
+./docs/build-claude-plugin.ps1
 aws s3 cp tilley-claude-plugin.zip s3://datanac-public-files/agent-skills/claude/tilley-plugin.zip --profile zach-agent --content-type application/zip --content-disposition "attachment; filename=tilley-claude-plugin.zip"
 ```
 
