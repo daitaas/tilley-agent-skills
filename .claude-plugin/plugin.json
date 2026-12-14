@@ -19,6 +19,12 @@
   ],
   "skills": [
     "./skills/tilley-clients",
+    "./skills/tilley-agency-readiness",
+    "./skills/tilley-agency-summary",
+    "./skills/tilley-agency-notes",
+    "./skills/tilley-agency-clients",
+    "./skills/tilley-agency-producer-budget",
+    "./skills/tilley-agency-producer-insurance",
     "./skills/tilley-farm",
     "./skills/tilley-marketing",
     "./skills/tilley-insurance",

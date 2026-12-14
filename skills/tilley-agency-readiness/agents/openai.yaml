@@ -1,0 +1,3 @@
+interface:
+  display_name: "Agency readiness"
+  short_description: "Producer data readiness rows for this agency"
