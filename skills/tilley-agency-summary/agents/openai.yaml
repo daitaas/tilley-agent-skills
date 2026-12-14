@@ -1,0 +1,3 @@
+interface:
+  display_name: "Agency totals"
+  short_description: "Dashboard producer, acre, and agent totals"

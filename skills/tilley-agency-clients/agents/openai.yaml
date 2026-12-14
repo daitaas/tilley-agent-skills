@@ -1,0 +1,3 @@
+interface:
+  display_name: "Agency clients"
+  short_description: "Resolve a client with client_search"

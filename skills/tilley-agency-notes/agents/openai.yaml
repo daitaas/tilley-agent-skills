@@ -1,0 +1,3 @@
+interface:
+  display_name: "Agency notes"
+  short_description: "Read shared producer notes, unread stays unread"

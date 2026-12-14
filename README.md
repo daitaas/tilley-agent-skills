@@ -106,6 +106,12 @@ Copy a folder from `skills/` into `.cursor/skills/`, `.claude/skills/`, `.codex/
 All skills are **model-invoked**: the agent reaches for them when a question fits, and you can name them directly.
 
 - **[tilley-clients](./skills/tilley-clients/SKILL.md)**: For agents and brokers. Lists clients, resolves a client by name, and answers whole-book questions: marketing position, sales, trades waiting to post, and who plants a crop where.
+- **[tilley-agency-readiness](./skills/tilley-agency-readiness/SKILL.md)**: Producer data readiness for the signed-in agent's agency: acres, budget and scenario flags, premium, and note counts.
+- **[tilley-agency-summary](./skills/tilley-agency-summary/SKILL.md)**: Agency dashboard totals: producer count, planted acres, base acres, and agent count.
+- **[tilley-agency-notes](./skills/tilley-agency-notes/SKILL.md)**: Read shared producer notes. Reading leaves them unread. This server does not write notes or mark them read.
+- **[tilley-agency-clients](./skills/tilley-agency-clients/SKILL.md)**: Resolve a client on the agency book with `client_search`. No second client-list tool.
+- **[tilley-agency-producer-budget](./skills/tilley-agency-producer-budget/SKILL.md)**: One producer's enterprise budget from the existing budget search tools.
+- **[tilley-agency-producer-insurance](./skills/tilley-agency-producer-insurance/SKILL.md)**: One producer's plans, claims, and scenarios from the existing insurance search tools.
 - **[tilley-farm](./skills/tilley-farm/SKILL.md)**: Farms, fields, tracts, crops, base acres, and yield history (APH). Search first, then select full rows.
 - **[tilley-marketing](./skills/tilley-marketing/SKILL.md)**: Crop profiles, grain sales, buyers, and position summary. Sale category stays as the row returned it (cash, HTA, basis, futures, OTC).
 - **[tilley-insurance](./skills/tilley-insurance/SKILL.md)**: The producer's plans, claims, scenarios, and stress tests, plus RMA summary of business.
@@ -129,7 +135,7 @@ Each skill carries the same contract:
 2. **Figures**: acres, yields, prices, elections, and ids appear in the answer only after a tool returned them. Name the tool.
 3. **Empty results**: "nothing matched those filters" is a valid answer.
 4. **Lookups**: call `get_lookup_options` before any filter on commodity, type, practice, state, or county, and pass a returned value exactly. County lookup needs the full state name from `lookup=state_name`.
-5. **Scope**: a signed-in producer omits `producer_token` and `agent_token`. An agent or broker gets each client's `producer_token` from `client_search` and passes it; only the whole-book tools listed in `tilley-clients` accept it omitted. Leave `agent_token` unset. Never send an empty string.
+5. **Scope**: a signed-in producer omits `producer_token` and `agent_token`. An agent or broker gets each client's `producer_token` from `client_search` and passes it; only the whole-book tools listed in `tilley-clients`, plus `agency_producers_search`, `agency_producers_summary_search`, and `producer_note_search`, accept it omitted. Leave `agent_token` unset. Never send an empty string. There is no `agency_id` argument on those agency tools.
 6. **Missing server**: if the Tilley tools are absent, stop and add [the MCP server](#add-the-tilley-mcp). Do not answer a farm question from memory.
 
 `search_web` on the producer server is for public pages. It is not a source for the user's acres, sales, or elections.
@@ -176,6 +182,12 @@ skills/
   tilley-clients/
     SKILL.md
     agents/openai.yaml
+  tilley-agency-readiness/
+  tilley-agency-summary/
+  tilley-agency-notes/
+  tilley-agency-clients/
+  tilley-agency-producer-budget/
+  tilley-agency-producer-insurance/
   tilley-farm/
   tilley-marketing/
   tilley-insurance/

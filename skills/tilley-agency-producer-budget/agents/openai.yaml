@@ -1,0 +1,3 @@
+interface:
+  display_name: "Producer budget"
+  short_description: "One producer's budget from the existing budget tools"
