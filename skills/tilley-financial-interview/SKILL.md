@@ -14,10 +14,11 @@ If `financial_interview_begin` is not in your tool list, stop and add the Tilley
 - Call `financial_interview_begin` once per interview. Keep `session_id`. Later calls use that id.
 - Year is the year the user names. When they do not name one, pass the crop year already in this session. When there is none, omit `year` so the tool uses the calendar year.
 - Walk the schedules in the order `financial_interview_begin` returns. Use each `category_key` from that payload. The screen order is Cash, Savings, CDs; Accounts Receivable; Accounts Payable; Inventories; Prepaids; Notes Receivable; Equities; Real Estate; Confirmation.
-- `financial_interview_save` replaces every account on that one schedule. Read the rows back from the save result before you tell the user they are stored.
-- Ask the user to confirm before `financial_interview_complete`. That call returns the bundle and ends the session. It does not file a Farm Vault document.
+- `financial_interview_save` updates the interview session. It merges the answers into the session cache. It does not write statement-account rows, and it does not update the statement tables. Pass `session_id`, `active_step_index`, `step_category_key`, and `accounts_json`. Read the session bundle in the save result before you tell the user those answers are in the session.
+- Ask the user to confirm before `financial_interview_complete`. That call returns the bundle and ends the session. It does not file a Farm Vault document, and it does not write statement-account rows.
 - An empty schedule is valid. Save `[]` when they say they have none.
 - Talk in the shape of the examples below. This file is the voice. Use the user's own accounts. The names and amounts in the examples are not data to save.
+- The gathering text on `financial_interview_begin` is the account shape for `accounts_json`.
 
 ## How to talk
 
@@ -79,14 +80,6 @@ Short lines. One question at a time. Please on the request, thank you in the sam
 >
 > Thank you
 
-## Account fields
-
-Cash, Savings, CDs (`schedule_financial_statement_accounts_liquid`): `year`, `financial_institution_name`, `account_name`, `account_type` (Checking Account, Savings Account, CD, Money Market, Investment Account, Retirement Account, or Other), `value`, `term` when it is a CD. Use 0 for an unknown value.
-
-Receivables and payables, and the later schedules through Real Estate: `year`, `financial_institution_name`, `account_name`, `account_type` (Sales, Services, Leases, Expense, Livestock, Prepaid, Stocks, Commodities, or Mortgage), `value`, `term`, `liquidity` (Current, Intermediate, or Long Term).
-
-Leave `adjusted_value` and `prior_value` off unless the user gives them. Expand a bank acronym to the name they mean.
-
 ## Workflow
 
 ### 1. Start
@@ -97,11 +90,11 @@ Call `financial_interview_begin`.
 
 ### 2. One schedule at a time
 
-Ask for the accounts on the current schedule in the voice above, using that schedule's label. When they are done with it, read the rows back, then call `financial_interview_save` with `session_id`, `active_step_index`, `step_category_key`, and `accounts_json` as a JSON array.
+Ask for the accounts on the current schedule in the voice above, using that schedule's label. When they are done with it, read the rows back, then call `financial_interview_save` with `session_id`, `active_step_index`, `step_category_key`, and `accounts_json` as a JSON array. That call updates the session for that step.
 
 Then ask the next schedule.
 
-**Done when** every schedule before Confirmation has been saved, including a schedule they said was empty.
+**Done when** every schedule before Confirmation has been saved into the session, including a schedule they said was empty.
 
 ### 3. Confirmation
 
