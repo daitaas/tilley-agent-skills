@@ -157,13 +157,11 @@ Farm, insurance, and marketing create/update tools are not advertised. Budget `*
 
 Root `plugin.json` and `mcp.json` are the ChatGPT / Codex directory package. MCP URL is `https://mcp.farmtilley.com/` (root `POST /`, not `/mcp`). Auth is OAuth DCR.
 
+The zip holds `plugin.json`, `mcp.json`, `skills/`, and `assets/` (the logo and composer icon that `plugin.json` references). `tar -a` writes forward-slash entry names. `Compress-Archive` in Windows PowerShell writes backslashes, so do not use it.
+
 ```powershell
-$stage = Join-Path $env:TEMP "tilley-openai-plugin"
-if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
-New-Item $stage -ItemType Directory | Out-Null
-Copy-Item plugin.json, mcp.json $stage
-Copy-Item skills $stage -Recurse
-Compress-Archive -Path (Join-Path $stage '*') -DestinationPath tilley-openai-plugin.zip -Force
+Remove-Item tilley-openai-plugin.zip -ErrorAction SilentlyContinue
+tar -a -c -f tilley-openai-plugin.zip plugin.json mcp.json skills assets
 ```
 
 Upload `tilley-openai-plugin.zip` at https://platform.openai.com/plugins as **With MCP**.
