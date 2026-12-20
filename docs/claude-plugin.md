@@ -19,6 +19,8 @@ From the repo root. The script fetches `origin/main` and archives that commit, s
 aws s3 cp tilley-claude-plugin.zip s3://datanac-public-files/agent-skills/claude/tilley-plugin.zip --profile zach-agent --content-type application/zip --content-disposition "attachment; filename=tilley-claude-plugin.zip"
 ```
 
+Run the script without `2>&1`. It sets `$ErrorActionPreference = 'Stop'`, and `git fetch` writes progress to stderr, so a redirect turns that into a `NativeCommandError` and the zip is not built. From an agent shell use `powershell -NoProfile -ExecutionPolicy Bypass -File ./docs/build-claude-plugin.ps1`.
+
 Zip root is `.claude-plugin/plugin.json`, `.mcp.json`, `README.md`, and `skills/`. That is the file you upload on your own Claude account to test: Customize, Plugins, Add, Upload plugin.
 
 ## What to do online
