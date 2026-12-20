@@ -164,6 +164,15 @@ Remove-Item tilley-openai-plugin.zip -ErrorAction SilentlyContinue
 tar -a -c -f tilley-openai-plugin.zip plugin.json mcp.json skills assets
 ```
 
+Before you upload, check that every path `plugin.json` references is in the zip (OpenAI rejects the package otherwise, for example `interface.composerIcon`):
+
+```powershell
+$names = tar -tf tilley-openai-plugin.zip
+foreach ($p in 'assets/logo.png', 'assets/icon.png', 'plugin.json', 'mcp.json') { if ($names -notcontains $p) { "MISSING $p" } }
+```
+
+The sibling `tilley-mcp-web.csproj` target `BundleOpenAiPlugin` also builds this zip and copies `assets/` too.
+
 Upload `tilley-openai-plugin.zip` at https://platform.openai.com/plugins as **With MCP**.
 
 ## Claude plugin zip
