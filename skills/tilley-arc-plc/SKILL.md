@@ -31,7 +31,9 @@ If `arc_plc_program_election_search` is not in your tool list, stop and add the 
 
 ### 2. Payment estimate, only if they asked
 
-Call `arc_plc_calculate_payments` with `crop_year`, `location_state_name`, `location_county_name`, `commodity_name`, `program_election`, `base_acreage`, `share_percent`, and `plc_yield`. Optional: `type_name`, `program_category`, `arc_co_practice`, `historical_irrigation_percentage`.
+Call `arc_plc_calculate_payments` with `crop_year`, `location_state_name`, `location_county_name`, `commodity_name`, `program_election`, `base_acreage`, `share_percent`, and `plc_yield`. `share_percent` is a fraction, so 1.0 means 100 percent. Optional: `type_name`, `program_category`, `arc_co_practice`, `historical_irrigation_percentage`.
+
+For ARC-CO, a county whose FSA yields are split into Irrigated and Non-Irrigated needs one of these two, and the call errors without either: `arc_co_practice` (`irrigated` or `non-irrigated`) to model one practice, or `historical_irrigation_percentage` (0 to 1) to blend both. Ask the user which they want. A county with one unsplit practice needs neither. PLC needs neither.
 
 Take base acres, PLC yield, and share from step 1 when those rows exist. Ask for any required input the tools did not return. Do not invent them.
 

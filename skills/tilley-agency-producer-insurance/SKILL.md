@@ -33,7 +33,9 @@ Use a `producer_token` already returned in this session by `client_search` or `a
 | Plans in one saved scenario | `insurance_insurance_scenario_select`, then `insurance_insurance_plan_search` with that row's `id` as `insurance_scenario_id` |
 | Claims on a plan | `insurance_insurance_plan_claim_search` |
 | Scenarios they saved | `insurance_insurance_scenario_select` |
-| Stress-test results | `insurance_stress_test_result_search` |
+| Stress-test results | `insurance_insurance_scenario_select` first, then `insurance_stress_test_result_search` with `producer_token` and that row's `id` as `insurance_scenario_id` |
+
+`insurance_stress_test_result_search` requires `insurance_scenario_id` and errors without it. If the producer has no saved scenario, say there are no stress-test results to show. Do not guess an id.
 
 `insurance_insurance_plan_search` location filters work only as a full set (state, county, commodity, type, practice) or not at all. Plans appear only for practices in that year's Active Enterprise Budget.
 

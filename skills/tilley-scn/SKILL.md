@@ -16,11 +16,12 @@ If `scn_soybean_risk_calculator` is not in your tool list, stop and add the Till
 - Ask for egg count (eggs per 100 cc) and expected yield (bu/acre with no SCN). County T-yield is not a tool on this server.
 - Sand and pH come from `soil_composition_lookup` after the user picks a formation. Use measured sand and pH when the user already gave them.
 - Soybean price always starts with `futures` for Soybeans, the same state and county, and `symbol_year` as the calendar year unless they named a year. Pass `projected_price`. When that value is missing, pass `projected_price_close`. When both are missing, ask for a $/bu price.
-- Pass `female_index` from the state table below. When the user gives their own female index, pass that instead. When the state is not in the table, omit `female_index`.
+- The state table below is a default female index. Pass the state's default `female_index` without asking. You may mention once that they can give their own female index, and never press for one. When the user gives their own, pass that instead. When the state is not in the table, omit `female_index`.
+- Always declare the female index you passed (and whether it was the state default or the user's) when you show the report.
 - Leave `type_name` and `practice_name` off the `futures` call unless the user named them.
 - A named farm's state and county come from `tilley-farm`. Otherwise ask. Do not search farms on your own.
 
-## Female index by state
+## Default female index by state
 
 | State | Female index |
 | --- | --- |
@@ -72,6 +73,6 @@ Call `scn_soybean_risk_calculator` with egg count, state, sand, pH, yield, soybe
 
 ### 4. Answer
 
-Report yield-loss percent, bushels lost per acre, and profit loss per acre from the result. Name the formation, the price source (`projected_price`, close, or the user), and the female index you passed.
+Report yield-loss percent, bushels lost per acre, and profit loss per acre from the result. Name the formation, the price source (`projected_price`, close, or the user), the female index you passed and whether it was the state default or the user's (or that none was passed), and the egg count, expected yield, sand, and pH used.
 
 **Done when** every loss figure came from this call.
