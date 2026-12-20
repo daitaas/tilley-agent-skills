@@ -91,8 +91,6 @@
             }
           ]
         },
-        "commerce": true,
-        "commerce_description": "Members can open their existing Tilley billing checkout or receipt link. The plugin does not take card numbers or sell products in ChatGPT.",
         "demo_recording_url": "https://files.farmtilley.com/public/openai-plugin-testing.mp4"
       },
       "publication": {

@@ -112,7 +112,7 @@ All skills are **model-invoked**: the agent reaches for them when a question fit
 - **[tilley-agency-clients](./skills/tilley-agency-clients/SKILL.md)**: Resolve a client on the agency book with `client_search`. No second client-list tool.
 - **[tilley-agency-producer-budget](./skills/tilley-agency-producer-budget/SKILL.md)**: One producer's enterprise budget from the existing budget search tools.
 - **[tilley-agency-producer-insurance](./skills/tilley-agency-producer-insurance/SKILL.md)**: One producer's plans, claims, and scenarios from the existing insurance search tools.
-- **[tilley-farm](./skills/tilley-farm/SKILL.md)**: Farms, fields, tracts, crops, base acres, and yield history (APH). Search first, then select full rows.
+- **[tilley-farm](./skills/tilley-farm/SKILL.md)**: Farms, fields, tracts, crops, base acres, and yield history (APH). One search per layer: farms, then fields, then crops, history, and base acres.
 - **[tilley-marketing](./skills/tilley-marketing/SKILL.md)**: Crop profiles, grain sales, buyers, and position summary. Sale category stays as the row returned it (cash, HTA, basis, futures, OTC).
 - **[tilley-insurance](./skills/tilley-insurance/SKILL.md)**: The producer's plans, claims, scenarios, and stress tests, plus RMA summary of business.
 - **[tilley-rma-dates](./skills/tilley-rma-dates/SKILL.md)**: RMA insurance calendar: sales closing, planting, and end of insurance.
