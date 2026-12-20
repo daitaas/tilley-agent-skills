@@ -155,18 +155,31 @@ Farm, insurance, and marketing create/update tools are not advertised. Budget `*
 
 ## OpenAI plugin zip
 
-Root `plugin.json` and `mcp.json` are the ChatGPT / Codex directory package. MCP URL is `https://mcp.farmtilley.com/` (root `POST /`, not `/mcp`). Auth is OAuth DCR.
+Root `plugin.json` and `mcp.json` are the ChatGPT / Codex directory package. MCP URL is `https://mcp.farmtilley.com/` (root `POST /`, not `/mcp`). Auth is OAuth DCR. OpenAI requires `authorizationUrl`, `tokenUrl`, and `registrationUrl` in `mcp.json` under `extensions["com.openai"].auth`, even though the server publishes them at `/.well-known/oauth-authorization-server`. They are `https://mcp.farmtilley.com/oauth/authorize`, `/oauth/token`, and `/oauth/register`. Keep them equal to that metadata. Also declare `resource` and `authorizationServerBase` (both `https://mcp.farmtilley.com/`): an upload without them drops those settings from the live plugin, so ChatGPT stops sending the `resource` parameter.
+
+**Bump `version` in `plugin.json` (patch) on every build you upload, and commit it.** OpenAI rejects an upload whose `version` equals the published one ("Plugin version is already published"). Read the published version from the last upload, then set the next one.
+
+The zip holds `plugin.json`, `mcp.json`, `skills/`, and `assets/` (the logo and composer icon that `plugin.json` references). `tar -a` writes forward-slash entry names. `Compress-Archive` in Windows PowerShell writes backslashes, so do not use it.
 
 ```powershell
-$stage = Join-Path $env:TEMP "tilley-openai-plugin"
-if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
-New-Item $stage -ItemType Directory | Out-Null
-Copy-Item plugin.json, mcp.json $stage
-Copy-Item skills $stage -Recurse
-Compress-Archive -Path (Join-Path $stage '*') -DestinationPath tilley-openai-plugin.zip -Force
+Remove-Item tilley-openai-plugin.zip -ErrorAction SilentlyContinue
+tar -a -c -f tilley-openai-plugin.zip plugin.json mcp.json skills assets
 ```
 
+Before you upload, check that every path `plugin.json` references is in the zip (OpenAI rejects the package otherwise, for example `interface.composerIcon`):
+
+```powershell
+$names = tar -tf tilley-openai-plugin.zip
+foreach ($p in 'assets/logo.png', 'assets/icon.png', 'plugin.json', 'mcp.json') { if ($names -notcontains $p) { "MISSING $p" } }
+```
+
+The sibling `tilley-mcp-web.csproj` target `BundleOpenAiPlugin` also builds this zip and copies `assets/` too.
+
 Upload `tilley-openai-plugin.zip` at https://platform.openai.com/plugins as **With MCP**.
+
+After the upload, read the **Staged update** diff. A row marked **Removed** is a setting the live plugin has and `mcp.json` lacks (field list: [OAuth configuration reference](https://developers.openai.com/plugins/build/plugins)). Declare the ones that matter, bump `version`, rebuild, and upload again. Today's expected rows are `baseScopes`, `scopesSupported`, `tokenEndpointAuthMethodsSupported`, `authorizationResponseIssParameterSupported`, and `oidcEnabled`, which are defaults or come from the server's metadata.
+
+To smoke-test the OAuth endpoints, register a client at `POST /oauth/register`, then call `GET /oauth/authorize` with its `client_id`, a `redirect_uri` it registered, `response_type=code`, and a PKCE `code_challenge` with `code_challenge_method=S256`. A `302` to the Cognito hosted UI means it works. A bare authorize URL without those parameters returns `400 invalid_request` by design, so it is not an outage.
 
 ## Claude plugin zip
 
