@@ -8,6 +8,9 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://mcp.farmtilley.com/oauth/authorize",
+            "tokenUrl": "https://mcp.farmtilley.com/oauth/token",
+            "registrationUrl": "https://mcp.farmtilley.com/oauth/register",
             "client": {
               "mode": "dcr"
             }
