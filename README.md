@@ -155,7 +155,7 @@ Farm, insurance, and marketing create/update tools are not advertised. Budget `*
 
 ## OpenAI plugin zip
 
-Root `plugin.json` and `mcp.json` are the ChatGPT / Codex directory package. MCP URL is `https://mcp.farmtilley.com/` (root `POST /`, not `/mcp`). Auth is OAuth DCR. OpenAI requires `authorizationUrl`, `tokenUrl`, and `registrationUrl` in `mcp.json` under `extensions["com.openai"].auth`, even though the server publishes them at `/.well-known/oauth-authorization-server`. They are `https://mcp.farmtilley.com/oauth/authorize`, `/oauth/token`, and `/oauth/register`. Keep them equal to that metadata.
+Root `plugin.json` and `mcp.json` are the ChatGPT / Codex directory package. MCP URL is `https://mcp.farmtilley.com/` (root `POST /`, not `/mcp`). Auth is OAuth DCR. OpenAI requires `authorizationUrl`, `tokenUrl`, and `registrationUrl` in `mcp.json` under `extensions["com.openai"].auth`, even though the server publishes them at `/.well-known/oauth-authorization-server`. They are `https://mcp.farmtilley.com/oauth/authorize`, `/oauth/token`, and `/oauth/register`. Keep them equal to that metadata. Also declare `resource` and `authorizationServerBase` (both `https://mcp.farmtilley.com/`): an upload without them drops those settings from the live plugin, so ChatGPT stops sending the `resource` parameter.
 
 **Bump `version` in `plugin.json` (patch) on every build you upload, and commit it.** OpenAI rejects an upload whose `version` equals the published one ("Plugin version is already published"). Read the published version from the last upload, then set the next one.
 

@@ -11,6 +11,8 @@
             "authorizationUrl": "https://mcp.farmtilley.com/oauth/authorize",
             "tokenUrl": "https://mcp.farmtilley.com/oauth/token",
             "registrationUrl": "https://mcp.farmtilley.com/oauth/register",
+            "resource": "https://mcp.farmtilley.com/",
+            "authorizationServerBase": "https://mcp.farmtilley.com/",
             "client": {
               "mode": "dcr"
             }
