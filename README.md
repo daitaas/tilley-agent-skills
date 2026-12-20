@@ -157,6 +157,8 @@ Farm, insurance, and marketing create/update tools are not advertised. Budget `*
 
 Root `plugin.json` and `mcp.json` are the ChatGPT / Codex directory package. MCP URL is `https://mcp.farmtilley.com/` (root `POST /`, not `/mcp`). Auth is OAuth DCR. OpenAI requires `authorizationUrl`, `tokenUrl`, and `registrationUrl` in `mcp.json` under `extensions["com.openai"].auth`, even though the server publishes them at `/.well-known/oauth-authorization-server`. They are `https://mcp.farmtilley.com/oauth/authorize`, `/oauth/token`, and `/oauth/register`. Keep them equal to that metadata.
 
+**Bump `version` in `plugin.json` (patch) on every build you upload, and commit it.** OpenAI rejects an upload whose `version` equals the published one ("Plugin version is already published"). Read the published version from the last upload, then set the next one.
+
 The zip holds `plugin.json`, `mcp.json`, `skills/`, and `assets/` (the logo and composer icon that `plugin.json` references). `tar -a` writes forward-slash entry names. `Compress-Archive` in Windows PowerShell writes backslashes, so do not use it.
 
 ```powershell

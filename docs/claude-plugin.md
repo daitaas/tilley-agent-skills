@@ -12,6 +12,8 @@ https://files.farmtilley.com/agent-skills/claude/tilley-plugin.zip
 
 Same Cognito gate as the skills archive (`agent-skills/*`). Profile `zach-agent`. No public-read ACL. Overwrite this key.
 
+Bump the patch `version` in `.claude-plugin/plugin.json` and merge it to `main` before each build, since the script archives `origin/main`.
+
 From the repo root. The script fetches `origin/main` and archives that commit, so a dirty working tree is not what goes in the zip.
 
 ```powershell

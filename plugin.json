@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tilley",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Farms, marketing, crop insurance, budgets, and ARC/PLC from the signed-in Tilley account.",
   "author": {
     "name": "DAITAAS",
