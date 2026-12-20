@@ -177,6 +177,10 @@ The sibling `tilley-mcp-web.csproj` target `BundleOpenAiPlugin` also builds this
 
 Upload `tilley-openai-plugin.zip` at https://platform.openai.com/plugins as **With MCP**.
 
+After the upload, read the **Staged update** diff. A row marked **Removed** is a setting the live plugin has and `mcp.json` lacks (field list: [OAuth configuration reference](https://developers.openai.com/plugins/build/plugins)). Declare the ones that matter, bump `version`, rebuild, and upload again. Today's expected rows are `baseScopes`, `scopesSupported`, `tokenEndpointAuthMethodsSupported`, `authorizationResponseIssParameterSupported`, and `oidcEnabled`, which are defaults or come from the server's metadata.
+
+To smoke-test the OAuth endpoints, register a client at `POST /oauth/register`, then call `GET /oauth/authorize` with its `client_id`, a `redirect_uri` it registered, `response_type=code`, and a PKCE `code_challenge` with `code_challenge_method=S256`. A `302` to the Cognito hosted UI means it works. A bare authorize URL without those parameters returns `400 invalid_request` by design, so it is not an outage.
+
 ## Claude plugin zip
 
 Separate object from the skills archive and from the OpenAI zip. Build with [docs/build-claude-plugin.ps1](./docs/build-claude-plugin.ps1) (fetches `origin/main`). S3 key and directory steps: [docs/claude-plugin.md](./docs/claude-plugin.md).
