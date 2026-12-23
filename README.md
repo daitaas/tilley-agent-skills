@@ -136,7 +136,7 @@ Each skill carries the same contract:
 3. **Empty results**: "nothing matched those filters" is a valid answer.
 4. **Lookups**: call `get_lookup_options` before any filter on commodity, type, practice, state, or county, and pass a returned value exactly. County lookup needs the full state name from `lookup=state_name`.
 5. **Scope**: a signed-in producer omits `producer_token` and `agent_token`. An agent or broker gets each client's `producer_token` from `client_search` and passes it; only the whole-book tools listed in `tilley-clients`, plus `agency_producers_search`, `agency_producers_summary_search`, and `producer_note_search`, accept it omitted. Leave `agent_token` unset. Never send an empty string. There is no `agency_id` argument on those agency tools.
-6. **Missing server**: if the Tilley tools are absent, stop and add [the MCP server](#add-the-tilley-mcp). Do not answer a farm question from memory.
+6. **Missing server**: if the Tilley tools are absent, tell the user the Tilley connector is not connected, and stop. Do not answer a farm question from memory. Setup steps for people are in [Add the Tilley MCP](#add-the-tilley-mcp), not in the skills.
 
 `search_web` on the producer server is for public pages. It is not a source for the user's acres, sales, or elections.
 
