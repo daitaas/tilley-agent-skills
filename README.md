@@ -75,7 +75,7 @@ Unzip the download, then replace `path/to/tilley-agent-skills` below with the pa
 ### Cursor
 
 ```bash
-npx skills@latest add path/to/tilley-agent-skills -a cursor
+npx skills@latest add path/to/tilley-agent-skills/claude -a cursor
 ```
 
 A project install lands in `.agents/skills/`. Add `-g` to install into `~/.cursor/skills/` for every project.
@@ -83,10 +83,10 @@ A project install lands in `.agents/skills/`. Add `-g` to install into `~/.curso
 ### Codex and other agents
 
 ```bash
-npx skills@latest add path/to/tilley-agent-skills
+npx skills@latest add path/to/tilley-agent-skills/claude
 ```
 
-The installer asks which skills and which agents. Pass `-a codex`, `-a claude-code`, or `-a '*'` to skip the prompt.
+The installer asks which skills and which agents. Pass `-a codex`, `-a claude-code`, or `-a '*'` to skip the prompt. For the optional local document extractors, run it again with `path/to/tilley-agent-skills/skills`.
 
 ### Claude Code
 
@@ -99,30 +99,30 @@ Use the installer with `-a claude-code`, or the plugin (one or the other; both i
 
 ### Manual
 
-Copy a folder from `skills/` into `.cursor/skills/`, `.claude/skills/`, `.codex/skills/`, or `.agents/skills/`. Each folder stands alone.
+Copy a folder from `claude/skills/` (Tilley) or `skills/` (local document extractors) into `.cursor/skills/`, `.claude/skills/`, `.codex/skills/`, or `.agents/skills/`. Each folder stands alone.
 
 ## Skills
 
 All skills are **model-invoked**: the agent reaches for them when a question fits, and you can name them directly.
 
-- **[tilley-clients](./skills/tilley-clients/SKILL.md)**: For agents and brokers. Lists clients, resolves a client by name, and answers whole-book questions: marketing position, sales, trades waiting to post, and who plants a crop where.
-- **[tilley-agency-readiness](./skills/tilley-agency-readiness/SKILL.md)**: Producer data readiness for the signed-in agent's agency: acres, budget and scenario flags, premium, and note counts.
-- **[tilley-agency-summary](./skills/tilley-agency-summary/SKILL.md)**: Agency dashboard totals: producer count, planted acres, base acres, and agent count.
-- **[tilley-agency-notes](./skills/tilley-agency-notes/SKILL.md)**: Read shared producer notes. Reading leaves them unread. This server does not write notes or mark them read.
-- **[tilley-agency-clients](./skills/tilley-agency-clients/SKILL.md)**: Resolve a client on the agency book with `client_search`. No second client-list tool.
-- **[tilley-agency-producer-budget](./skills/tilley-agency-producer-budget/SKILL.md)**: One producer's enterprise budget from the existing budget search tools.
-- **[tilley-agency-producer-insurance](./skills/tilley-agency-producer-insurance/SKILL.md)**: One producer's plans, claims, and scenarios from the existing insurance search tools.
-- **[tilley-farm](./skills/tilley-farm/SKILL.md)**: Farms, fields, tracts, crops, base acres, and yield history (APH). One search per layer: farms, then fields, then crops, history, and base acres.
-- **[tilley-marketing](./skills/tilley-marketing/SKILL.md)**: Crop profiles, grain sales, buyers, and position summary. Sale category stays as the row returned it (cash, HTA, basis, futures, OTC).
-- **[tilley-insurance](./skills/tilley-insurance/SKILL.md)**: The producer's plans, claims, scenarios, and stress tests, plus RMA summary of business.
-- **[tilley-rma-dates](./skills/tilley-rma-dates/SKILL.md)**: RMA insurance calendar: sales closing, planting, and end of insurance.
-- **[tilley-rma-offers](./skills/tilley-rma-offers/SKILL.md)**: Public RMA offers and coverage levels for a county and crop.
-- **[tilley-futures](./skills/tilley-futures/SKILL.md)**: Futures board last and close for the projected and harvest contracts. One snapshot, not a trend.
-- **[tilley-scn](./skills/tilley-scn/SKILL.md)**: Soybean cyst nematode yield loss and profit loss. Price comes from `futures`.
-- **[tilley-financial-interview](./skills/tilley-financial-interview/SKILL.md)**: Financial-statement interview in the same schedule order as the web: cash through real estate, then confirmation.
-- **[tilley-inbox](./skills/tilley-inbox/SKILL.md)**: ToTilley inbox on the financial documents page: file name, message, created date, and attachment download.
-- **[tilley-arc-plc](./skills/tilley-arc-plc/SKILL.md)**: Program elections, base acres, county yield overrides, and the ARC-CO / PLC payment model.
-- **[tilley-budget](./skills/tilley-budget/SKILL.md)**: Enterprise budget, cost of production, line items, and line-item details. Asks before any budget write.
+- **[tilley-clients](./claude/skills/tilley-clients/SKILL.md)**: For agents and brokers. Lists clients, resolves a client by name, and answers whole-book questions: marketing position, sales, trades waiting to post, and who plants a crop where.
+- **[tilley-agency-readiness](./claude/skills/tilley-agency-readiness/SKILL.md)**: Producer data readiness for the signed-in agent's agency: acres, budget and scenario flags, premium, and note counts.
+- **[tilley-agency-summary](./claude/skills/tilley-agency-summary/SKILL.md)**: Agency dashboard totals: producer count, planted acres, base acres, and agent count.
+- **[tilley-agency-notes](./claude/skills/tilley-agency-notes/SKILL.md)**: Read shared producer notes. Reading leaves them unread. This server does not write notes or mark them read.
+- **[tilley-agency-clients](./claude/skills/tilley-agency-clients/SKILL.md)**: Resolve a client on the agency book with `client_search`. No second client-list tool.
+- **[tilley-agency-producer-budget](./claude/skills/tilley-agency-producer-budget/SKILL.md)**: One producer's enterprise budget from the existing budget search tools.
+- **[tilley-agency-producer-insurance](./claude/skills/tilley-agency-producer-insurance/SKILL.md)**: One producer's plans, claims, and scenarios from the existing insurance search tools.
+- **[tilley-farm](./claude/skills/tilley-farm/SKILL.md)**: Farms, fields, tracts, crops, base acres, and yield history (APH). One search per layer: farms, then fields, then crops, history, and base acres.
+- **[tilley-marketing](./claude/skills/tilley-marketing/SKILL.md)**: Crop profiles, grain sales, buyers, and position summary. Sale category stays as the row returned it (cash, HTA, basis, futures, OTC).
+- **[tilley-insurance](./claude/skills/tilley-insurance/SKILL.md)**: The producer's plans, claims, scenarios, and stress tests, plus RMA summary of business.
+- **[tilley-rma-dates](./claude/skills/tilley-rma-dates/SKILL.md)**: RMA insurance calendar: sales closing, planting, and end of insurance.
+- **[tilley-rma-offers](./claude/skills/tilley-rma-offers/SKILL.md)**: Public RMA offers and coverage levels for a county and crop.
+- **[tilley-futures](./claude/skills/tilley-futures/SKILL.md)**: Futures board last and close for the projected and harvest contracts. One snapshot, not a trend.
+- **[tilley-scn](./claude/skills/tilley-scn/SKILL.md)**: Soybean cyst nematode yield loss and profit loss. Price comes from `futures`.
+- **[tilley-financial-interview](./claude/skills/tilley-financial-interview/SKILL.md)**: Financial-statement interview in the same schedule order as the web: cash through real estate, then confirmation.
+- **[tilley-inbox](./claude/skills/tilley-inbox/SKILL.md)**: ToTilley inbox on the financial documents page: file name, message, created date, and attachment download.
+- **[tilley-arc-plc](./claude/skills/tilley-arc-plc/SKILL.md)**: Program elections, base acres, county yield overrides, and the ARC-CO / PLC payment model.
+- **[tilley-budget](./claude/skills/tilley-budget/SKILL.md)**: Enterprise budget, cost of production, line items, and line-item details. Asks before any budget write.
 - **[extract-pdf](./skills/extract-pdf/SKILL.md)**: PDF selectable text to a page-preserving Markdown transcript.
 - **[extract-word-docx](./skills/extract-word-docx/SKILL.md)**: Word DOCX body to Markdown, with local OCR for embedded images.
 - **[extract-excel](./skills/extract-excel/SKILL.md)**: Excel workbook to TSV (data) or one Markdown file per sheet (notes).
@@ -155,25 +155,17 @@ Farm, insurance, and marketing create/update tools are not advertised. Budget `*
 
 ## OpenAI plugin zip
 
-Root `plugin.json` and `mcp.json` are the ChatGPT / Codex directory package. MCP URL is `https://mcp.farmtilley.com/` (root `POST /`, not `/mcp`). Auth is OAuth DCR. OpenAI requires `authorizationUrl`, `tokenUrl`, and `registrationUrl` in `mcp.json` under `extensions["com.openai"].auth`, even though the server publishes them at `/.well-known/oauth-authorization-server`. They are `https://mcp.farmtilley.com/oauth/authorize`, `/oauth/token`, and `/oauth/register`. Keep them equal to that metadata. Also declare `resource` and `authorizationServerBase` (both `https://mcp.farmtilley.com/`): an upload without them drops those settings from the live plugin, so ChatGPT stops sending the `resource` parameter.
+The OpenAI publish inputs live in `docs/openai/` and become `plugin.json` and `mcp.json` at the ZIP root. MCP URL is `https://mcp.farmtilley.com/` (root `POST /`, not `/mcp`). Auth is OAuth DCR. OpenAI requires `authorizationUrl`, `tokenUrl`, and `registrationUrl` in `mcp.json` under `extensions["com.openai"].auth`, even though the server publishes them at `/.well-known/oauth-authorization-server`. They are `https://mcp.farmtilley.com/oauth/authorize`, `/oauth/token`, and `/oauth/register`. Keep them equal to that metadata. Also declare `resource` and `authorizationServerBase` (both `https://mcp.farmtilley.com/`): an upload without them drops those settings from the live plugin, so ChatGPT stops sending the `resource` parameter.
 
-**Bump `version` in `plugin.json` (patch) on every build you upload, and commit it.** OpenAI rejects an upload whose `version` equals the published one ("Plugin version is already published"). Read the published version from the last upload, then set the next one.
+**Bump `version` in `docs/openai/plugin.json` (patch) on every build you upload, and commit it.** OpenAI rejects an upload whose `version` equals the published one ("Plugin version is already published"). Read the published version from the last upload, then set the next one.
 
-The zip holds `plugin.json`, `mcp.json`, `skills/`, and `assets/` (the logo and composer icon that `plugin.json` references). `tar -a` writes forward-slash entry names. `Compress-Archive` in Windows PowerShell writes backslashes, so do not use it.
-
-```powershell
-Remove-Item tilley-openai-plugin.zip -ErrorAction SilentlyContinue
-tar -a -c -f tilley-openai-plugin.zip plugin.json mcp.json skills assets
-```
-
-Before you upload, check that every path `plugin.json` references is in the zip (OpenAI rejects the package otherwise, for example `interface.composerIcon`):
+Build with [docs/build-openai-plugin.ps1](./docs/build-openai-plugin.ps1). It combines the Tilley skills and local extractors under `skills/` in the ZIP and validates the manifest's asset and onboarding paths. It uses `tar -a` for forward-slash entry names.
 
 ```powershell
-$names = tar -tf tilley-openai-plugin.zip
-foreach ($p in 'assets/logo.png', 'assets/icon.png', 'plugin.json', 'mcp.json') { if ($names -notcontains $p) { "MISSING $p" } }
+./docs/build-openai-plugin.ps1
 ```
 
-The sibling `tilley-mcp-web.csproj` target `BundleOpenAiPlugin` also builds this zip and copies `assets/` too.
+This replaces the sibling `tilley-mcp-web.csproj` target `BundleOpenAiPlugin`, which expects the old repository layout.
 
 Upload `tilley-openai-plugin.zip` at https://platform.openai.com/plugins as **With MCP**.
 
@@ -188,33 +180,12 @@ Separate object from the skills archive and from the OpenAI zip. Build with [doc
 ## Repository layout
 
 ```
-plugin.json            OpenAI / Agent Plugins manifest
-mcp.json               OpenAI remote Tilley MCP (OAuth DCR)
-.mcp.json              Claude plugin MCP URL
-skills/
-  tilley-clients/
-    SKILL.md
-    agents/openai.yaml
-  tilley-agency-readiness/
-  tilley-agency-summary/
-  tilley-agency-notes/
-  tilley-agency-clients/
-  tilley-agency-producer-budget/
-  tilley-agency-producer-insurance/
-  tilley-farm/
-  tilley-marketing/
-  tilley-insurance/
-  tilley-rma-dates/
-  tilley-rma-offers/
-  tilley-futures/
-  tilley-scn/
-  tilley-financial-interview/
-  tilley-inbox/
-  tilley-arc-plc/
-  tilley-budget/
-  extract-pdf/
-  extract-word-docx/
-  extract-excel/
+claude/                Claude Directory submission
+  .claude-plugin/      directory manifest and icon
+  skills/              canonical Tilley SKILL.md files and agent metadata
+skills/                local PDF, Word, and Excel extractors
+docs/openai/           OpenAI plugin and MCP ZIP inputs
+.mcp.json              Claude Code marketplace MCP URL
 .claude-plugin/
   plugin.json          Claude Code plugin manifest
   marketplace.json     this repo as its own marketplace

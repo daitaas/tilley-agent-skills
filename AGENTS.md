@@ -1,6 +1,6 @@
-Skills live in `skills/<name>/SKILL.md`, one folder per skill, flat.
+Tilley service skills live in `claude/skills/<name>/SKILL.md`. Local document extractors live in `skills/<name>/SKILL.md`. Keep one folder and one source copy per skill.
 
-Every skill must appear in three places: the `## Skills` list in `README.md` (name linked to its `SKILL.md`, one-line description), the `skills` array in `.claude-plugin/plugin.json`, and its own `agents/openai.yaml` beside `SKILL.md` (`interface.display_name`, `interface.short_description`).
+Every skill must appear in three places: the `## Skills` list in `README.md` (name linked to its `SKILL.md`, one-line description), the `skills` array in `.claude-plugin/plugin.json`, and its own `agents/openai.yaml` beside `SKILL.md` (`interface.display_name`, `interface.short_description`). Tilley service skills also appear in `claude/README.md` and `claude/.claude-plugin/plugin.json`. Keep scripts and editor instructions outside `claude/`.
 
 Every skill in this repo is model-invoked: omit `disable-model-invocation` from the frontmatter and omit the `policy` block from `agents/openai.yaml`. The `description` stays model-facing and keeps its trigger phrasing ("Use when the user asks...") so auto-invocation fires.
 
@@ -14,6 +14,6 @@ No em dashes in prose anywhere in this repo. Rewrite with a comma, colon, period
 
 Do not commit secrets, tokens, passwords, or client secrets.
 
-Root `plugin.json` and `mcp.json` are the OpenAI ChatGPT/Codex directory package. `.mcp.json` is the Claude plugin server pointer. Keep the MCP URL `https://mcp.farmtilley.com/` in both. Do not put secrets in any of them. Rebuild that directory zip with `tar -a` as in the README (`plugin.json`, `mcp.json`, `skills/`, and `assets/`) only when the user names OpenAI or the ChatGPT plugin. Bump the patch `version` in `plugin.json` on every such rebuild and commit it, because OpenAI rejects an upload that repeats the published version. A Claude plugin rebuild bumps `version` in `.claude-plugin/plugin.json` the same way.
+The OpenAI publish runbook stages `docs/openai/plugin.json`, `docs/openai/mcp.json`, both skill folders, and `assets/` into the ZIP. Keep the MCP URL `https://mcp.farmtilley.com/` in both OpenAI and Claude configuration. Do not put secrets in any of them. Build the OpenAI ZIP as in the README only when the user names OpenAI or the ChatGPT plugin. Bump and commit the patch `version` in `docs/openai/plugin.json` for each OpenAI upload, because OpenAI rejects a version it already published. A Claude Directory release bumps the version in `claude/.claude-plugin/plugin.json`.
 
 A request to publish the skills zip means the Cognito-gated object `s3://datanac-public-files/agent-skills/tilley-agent-skills.zip` (`git archive` of this repo, profile `zach-agent`, no public-read ACL). The admin pack is `s3://datanac-public-files/agent-skills/tilley-admin-agent-skills.zip`. A request to publish the Claude plugin zip means `s3://datanac-public-files/agent-skills/claude/tilley-plugin.zip`, built as in `docs/claude-plugin.md` (not the git archive).
