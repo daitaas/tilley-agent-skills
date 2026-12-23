@@ -13,6 +13,8 @@
             "registrationUrl": "https://mcp.farmtilley.com/oauth/register",
             "resource": "https://mcp.farmtilley.com/",
             "authorizationServerBase": "https://mcp.farmtilley.com/",
+            "baseScopes": [],
+            "oidcEnabled": false,
             "client": {
               "mode": "dcr"
             }
