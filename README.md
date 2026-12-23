@@ -155,15 +155,22 @@ Farm, insurance, and marketing create/update tools are not advertised. Budget `*
 
 ## OpenAI plugin zip
 
-The OpenAI publish inputs live in `docs/openai/` and become `plugin.json` and `mcp.json` at the ZIP root. MCP URL is `https://mcp.farmtilley.com/` (root `POST /`, not `/mcp`). Auth is OAuth DCR. OpenAI requires `authorizationUrl`, `tokenUrl`, and `registrationUrl` in `mcp.json` under `extensions["com.openai"].auth`, even though the server publishes them at `/.well-known/oauth-authorization-server`. They are `https://mcp.farmtilley.com/oauth/authorize`, `/oauth/token`, and `/oauth/register`. Keep them equal to that metadata. Also declare `resource` and `authorizationServerBase` (both `https://mcp.farmtilley.com/`): an upload without them drops those settings from the live plugin, so ChatGPT stops sending the `resource` parameter.
+The OpenAI publish inputs live in `docs/openai/` and become `plugin.json` and `mcp.json` at the ZIP root. MCP URL is `https://mcp.farmtilley.com/` (root `POST /`, not `/mcp`). Auth is OAuth DCR. OpenAI requires `authorizationUrl`, `tokenUrl`, and `registrationUrl` in `mcp.json` under `extensions["com.openai"].auth`, even though the server publishes them at `/.well-known/oauth-authorization-server`. They are `https://mcp.farmtilley.com/oauth/authorize`, `/oauth/token`, and `/oauth/register`. Keep them equal to that metadata. Also declare `resource` and `authorizationServerBase` (both `https://mcp.farmtilley.com/`), plus `baseScopes` (`[]`) and `oidcEnabled` (`false`). Use only fields in the [OAuth configuration reference](https://developers.openai.com/plugins/build/plugins). The server supplies `scopesSupported`, `tokenEndpointAuthMethodsSupported`, and `authorizationResponseIssParameterSupported`; declaring those undocumented fields made OpenAI reject 1.0.7.
 
 **Bump `version` in `docs/openai/plugin.json` (patch) on every build you upload, and commit it.** OpenAI rejects an upload whose `version` equals the published one ("Plugin version is already published"). Read the published version from the last upload, then set the next one.
 
-Build with [docs/build-openai-plugin.ps1](./docs/build-openai-plugin.ps1). It combines the Tilley skills and local extractors under `skills/` in the ZIP and validates the manifest's asset and onboarding paths. It uses `tar -a` for forward-slash entry names.
+Build with [docs/build-openai-plugin.ps1](./docs/build-openai-plugin.ps1). It checks the OAuth declarations, warns about uncommitted inputs, combines both skill folders under `skills/` in the ZIP, and validates the manifest's asset and onboarding paths. It uses `tar -a` for forward-slash entry names.
 
 ```powershell
-./docs/build-openai-plugin.ps1
+powershell -File docs/build-openai-plugin.ps1 -Bump
 ```
+
+`-Bump` raises the patch version in `docs/openai/plugin.json`. Use it for every upload attempt, including after a rejection, which may reserve the version. Omit it for a local packaging check. Commit changes to `docs/openai/plugin.json` and `docs/openai/mcp.json` before upload.
+
+| Message | Cause | Fix |
+| --- | --- | --- |
+| Plugin version is already published | Version was reused | Rebuild with `-Bump` |
+| Plugin-level test_cases require exactly one MCP server | OpenAI ignored the MCP declaration because it contained undocumented OAuth fields | Keep only documented auth fields; the script enforces this |
 
 This replaces the sibling `tilley-mcp-web.csproj` target `BundleOpenAiPlugin`, which expects the old repository layout.
 
