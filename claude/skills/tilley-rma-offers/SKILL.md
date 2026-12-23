@@ -6,7 +6,7 @@ version: 2026-10-25
 
 # Tilley RMA offers
 
-If `rma_adm_insurance_offers` is not in your tool list, stop and add the Tilley MCP at https://mcp.farmtilley.com/ (see the repo README). Then start at step 1.
+If `rma_adm_insurance_offers` is not in your tool list, tell the user the Tilley connector is not connected, and stop. Do not answer from memory.
 
 ## Rules
 

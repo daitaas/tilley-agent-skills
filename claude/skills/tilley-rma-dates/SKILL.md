@@ -6,7 +6,7 @@ version: 2026-10-25
 
 # Tilley RMA dates
 
-If `insurance_dates` is not in your tool list, stop and add the Tilley MCP at https://mcp.farmtilley.com/ (see the repo README). Then start at step 1.
+If `insurance_dates` is not in your tool list, tell the user the Tilley connector is not connected, and stop. Do not answer from memory.
 
 ## Rules
 

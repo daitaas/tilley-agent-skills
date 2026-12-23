@@ -29,4 +29,8 @@ Use the [Tilley connector](https://mcp.farmtilley.com/) and sign in with your Ti
 
 ## Data handling
 
-Farm, sale, insurance, budget, and program figures come from Tilley connector output in the current session. Claude uses the connector to access records available to your signed-in account. Skills that can make changes ask for confirmation first. See the [Daitaas privacy policy](https://tilleyag.com/privacy-policy) for how Daitaas handles data.
+Farm, sale, insurance, budget, and program figures come from Tilley connector output in the current session. Claude uses the connector to access records available to your signed-in account. Skills that can make changes ask for confirmation first.
+
+The plugin connects to one server, `https://mcp.farmtilley.com/`, which Daitaas runs. Claude sends it the search terms and filters for your question. The financial interview also sends the account names and amounts you enter, one section at a time, and keeps them in the interview session. Budget updates send the values you confirm. The plugin contains no scripts or hooks and installs no packages.
+
+See the [Daitaas privacy policy](https://tilleyag.com/privacy-policy) for how Daitaas handles data.

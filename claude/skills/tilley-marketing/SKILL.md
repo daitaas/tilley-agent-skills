@@ -6,7 +6,7 @@ version: 2026-11-02
 
 # Tilley marketing
 
-If `marketing_position_summary_search` is not in your tool list, stop and add the Tilley MCP at https://mcp.farmtilley.com/ (see the repo README). Then start at step 1.
+If `marketing_position_summary_search` is not in your tool list, tell the user the Tilley connector is not connected, and stop. Do not answer from memory.
 
 ## Rules
 
