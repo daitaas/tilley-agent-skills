@@ -12,7 +12,7 @@ If `farms_producer_farm_search` is not in your tool list, tell the user the Till
 
 - A farm fact enters the answer only after a Tilley tool returned it in this session. Name that tool.
 - An empty result means nothing matched those filters.
-- Call `get_lookup_options` before filtering on `commodity_name`, `type_name`, `practice_name`, state, or county. Pass a value from that list exactly. County lookup requires `state_name` from `lookup=state_name`. Farm tools name the same strings `location_state_name` and `location_county_name`.
+- When a `commodity_name`, `type_name`, `practice_name`, state, or county filter needs the DATANAC spelling, `get_lookup_options` lists those values. Pass a returned value exactly. County lookup requires `state_name` from `lookup=state_name`. Farm tools name the same strings `location_state_name` and `location_county_name`.
 - Signed-in producer: omit `producer_token` and `agent_token`. Agent or broker: pass the client's `producer_token` from `client_search` (see `tilley-clients`) and leave `agent_token` unset. Never send `""`.
 - Each search is one layer. A farm row does not include fields or crops. A field row does not include planted crops. A crop row does not include yield history. Base acres are Farm Bill base acres and PLC yield, not planted acres.
 - Ids: every search row carries its own `id`. When you read or update the same entity, use that row's `id`. When you search a child layer (fields, base acres), pass the parent farm row's `id` as `producer_farm_id`. For crops on a field, pass the field row's `id` as `producer_farm_field_id`. The child rows then carry that parent id in their own `producer_farm_id` or `producer_farm_field_id` column.

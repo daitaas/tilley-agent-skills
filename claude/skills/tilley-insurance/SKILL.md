@@ -13,7 +13,7 @@ If `insurance_insurance_plan_search` is not in your tool list, tell the user the
 - A coverage, premium, claim, or loss figure enters the answer only after a Tilley tool returned it in this session. Name that tool.
 - An empty result means nothing matched those filters.
 - Producer records and public RMA reference data are different. Say which one you used.
-- Call `get_lookup_options` before filtering on commodity, type, practice, state, or county. Pass a value from that list exactly.
+- When a commodity, type, practice, state, or county filter needs the DATANAC spelling, `get_lookup_options` lists those values. Pass a returned value exactly.
 - Signed-in producer: omit `producer_token` and `agent_token`. Agent or broker: pass the client's `producer_token` from `client_search` (see `tilley-clients`) and leave `agent_token` unset. Never send `""`.
 - `insurance_insurance_plan_search` needs `crop_year`, or `insurance_scenario_id` for one saved scenario's plans. Its location filters work only as a full set (state, county, commodity, type, practice) or not at all. Without a scenario id, pass `status` active for the coverage in force; otherwise draft what-if scenarios are mixed in.
 - `insurance_stress_test_result_search` requires `insurance_scenario_id` and errors without it. Get the id from `insurance_insurance_scenario_select`. If the user has no saved scenario, say there are no stress-test results to show. Do not guess an id.

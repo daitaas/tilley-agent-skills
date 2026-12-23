@@ -13,7 +13,7 @@ If `arc_plc_program_election_search` is not in your tool list, tell the user the
 - An election, base-acre, yield, or payment figure enters the answer only after a Tilley tool returned it in this session. Name that tool.
 - An empty result means nothing matched those filters.
 - `arc_plc_calculate_payments` is a scenario model. It does not read the producer's saved election. Say that when you use it.
-- Call `get_lookup_options` before commodity, type, practice, state, or county filters. Pass a value from that list exactly. The calculator uses `location_state_name` and `location_county_name` for those lookup strings.
+- When a commodity, type, practice, state, or county filter needs the DATANAC spelling, `get_lookup_options` lists those values. Pass a returned value exactly. The calculator uses `location_state_name` and `location_county_name` for those lookup strings.
 - Signed-in producer: omit `producer_token` and `agent_token`. Agent or broker: pass the client's `producer_token` from `client_search` (see `tilley-clients`) and leave `agent_token` unset. Never send `""`.
 - Election and yield-override create/update tools are not on this server. Say so if the user asks to change an election.
 

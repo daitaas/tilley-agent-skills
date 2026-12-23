@@ -12,7 +12,7 @@ If `scn_soybean_risk_calculator` is not in your tool list, tell the user the Til
 
 - A loss figure enters the answer only after `scn_soybean_risk_calculator` returned it in this session. Name that tool. Sand, pH, and the soybean price enter only after the tool that supplied them returned in this session.
 - An empty result means nothing matched those filters.
-- Call `get_lookup_options` before state, county, or the Soybeans commodity, and pass a returned value exactly. County lookup needs the full state name from `lookup=state_name`.
+- When state, county, or the Soybeans commodity needs the DATANAC spelling, `get_lookup_options` lists those values. Pass a returned value exactly. County lookup needs the full state name from `lookup=state_name`.
 - Ask for egg count (eggs per 100 cc) and expected yield (bu/acre with no SCN). County T-yield is not a tool on this server.
 - Sand and pH come from `soil_composition_lookup` after the user picks a formation. Use measured sand and pH when the user already gave them.
 - Soybean price always starts with `futures` for Soybeans, the same state and county, and `symbol_year` as the calendar year unless they named a year. Pass `projected_price`. When that value is missing, pass `projected_price_close`. When both are missing, ask for a $/bu price.

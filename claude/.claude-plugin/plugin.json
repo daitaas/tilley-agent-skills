@@ -1,7 +1,7 @@
 {
   "name": "farmtilley-skills",
   "displayName": "Tilley",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Work with your Tilley farm records, grain marketing, crop insurance, budgets, and agency client book from Claude.",
   "author": {
     "name": "Daitaas",

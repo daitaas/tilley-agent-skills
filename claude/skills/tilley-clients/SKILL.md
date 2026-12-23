@@ -15,7 +15,7 @@ If `client_search` is not in your tool list, tell the user the Tilley connector 
 - An empty result means nothing matched those filters.
 - Never ask the user for a GUID. Resolve a client name to its `producer_token` with `client_search`.
 - Leave `agent_token` unset. The server uses the signed-in agent's own token. Never send `""`.
-- Call `get_lookup_options` before filtering on commodity, type, practice, state, or county. Pass a value from that list exactly.
+- When a commodity, type, practice, state, or county filter needs the DATANAC spelling, `get_lookup_options` lists those values. Pass a returned value exactly.
 - Client record changes (farms, sales, plans, elections) are not on this server. Say so if the user asks to edit a client's records.
 
 ## Workflow
