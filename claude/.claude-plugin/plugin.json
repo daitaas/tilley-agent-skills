@@ -1,0 +1,41 @@
+{
+  "name": "farmtilley-skills",
+  "displayName": "FarmTilley Skills",
+  "version": "0.1.1",
+  "description": "Work with your Tilley farm records, grain marketing, crop insurance, budgets, and agency client book from Claude.",
+  "author": {
+    "name": "Daitaas",
+    "url": "https://github.com/daitaas"
+  },
+  "homepage": "https://www.tilleyag.com/",
+  "repository": "https://github.com/daitaas/tilley-agent-skills",
+  "license": "CC-BY-4.0",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://tilleyag.com/privacy-policy",
+  "skills": [
+    "./skills/tilley-clients",
+    "./skills/tilley-agency-readiness",
+    "./skills/tilley-agency-summary",
+    "./skills/tilley-agency-notes",
+    "./skills/tilley-agency-clients",
+    "./skills/tilley-agency-producer-budget",
+    "./skills/tilley-agency-producer-insurance",
+    "./skills/tilley-farm",
+    "./skills/tilley-marketing",
+    "./skills/tilley-insurance",
+    "./skills/tilley-rma-dates",
+    "./skills/tilley-rma-offers",
+    "./skills/tilley-futures",
+    "./skills/tilley-scn",
+    "./skills/tilley-financial-interview",
+    "./skills/tilley-inbox",
+    "./skills/tilley-arc-plc",
+    "./skills/tilley-budget"
+  ],
+  "mcpServers": {
+    "tilley": {
+      "type": "http",
+      "url": "https://mcp.farmtilley.com/"
+    }
+  }
+}

@@ -73,10 +73,10 @@ Call the tool (signed in). Download `tilley-agent-skills.zip` from the returned 
 **npx from the unzipped folder**
 
 ```bash
-npx skills@latest add path/to/tilley-agent-skills
+npx skills@latest add path/to/tilley-agent-skills/claude
 ```
 
-`path/to/tilley-agent-skills` is the unzipped folder. Cursor, one project: `-a cursor`. Every Cursor project: `-g`. Claude Code: `-a claude-code`. Skip prompts: `-y`. Windows if symlink fails: `--copy`.
+`path/to/tilley-agent-skills` is the unzipped folder. If it has no `claude/` folder, pass the unzipped folder itself. Cursor, one project: `-a cursor`. Every Cursor project: `-g`. Claude Code: `-a claude-code`. Skip prompts: `-y`. Windows if symlink fails: `--copy`.
 
 **Claude Code plugin** (skip npx)
 
@@ -87,4 +87,4 @@ npx skills@latest add path/to/tilley-agent-skills
 
 **Copy folders** (when `npx skills` is unavailable)
 
-Copy each folder from `skills/` in the unzipped tree into `.cursor/skills/`, `.claude/skills/`, `.codex/skills/`, or `.agents/skills/`.
+Copy each Tilley skill folder from `claude/skills/` in the unzipped tree (`skills/` in older archives) into `.cursor/skills/`, `.claude/skills/`, `.codex/skills/`, or `.agents/skills/`. Local document extractors are in `skills/`.
