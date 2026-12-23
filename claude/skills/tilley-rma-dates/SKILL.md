@@ -12,7 +12,7 @@ If `insurance_dates` is not in your tool list, tell the user the Tilley connecto
 
 - A date enters the answer only after `insurance_dates` returned it in this session. Name that tool.
 - An empty result means nothing matched those filters.
-- Call `get_lookup_options` before commodity, state, or county, and pass a returned value exactly. County lookup needs the full state name from `lookup=state_name`.
+- When commodity, state, or county needs the DATANAC spelling, `get_lookup_options` lists those values. Pass a returned value exactly. County lookup needs the full state name from `lookup=state_name`.
 - `reinsurance_year` is the calendar year unless the user names a different year.
 - Pass `commodity_name`, `state_name`, and `county_name`. Leave `type_name`, `practice_name`, and `insurance_plan_name` unset. They do not change this tool's result.
 - The producer's own plans, claims, scenarios, and stress tests belong to `tilley-insurance`. Offers and coverage levels belong to `tilley-rma-offers`.

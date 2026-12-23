@@ -12,7 +12,7 @@ If `rma_adm_insurance_offers` is not in your tool list, tell the user the Tilley
 
 - An offer or coverage level enters the answer only after a Tilley tool returned it in this session. Name that tool.
 - An empty result means nothing matched those filters.
-- Call `get_lookup_options` before commodity, type, practice, state, or county, and pass a returned value exactly. County lookup needs the full state name from `lookup=state_name`.
+- When commodity, type, practice, state, or county needs the DATANAC spelling, `get_lookup_options` lists those values. Pass a returned value exactly. County lookup needs the full state name from `lookup=state_name`.
 - `reinsurance_year` is the calendar year unless the user names a different year.
 - These tools return what RMA publishes. A dollar premium, a T-yield, and a county yield trend are not in the result. The producer's saved plans belong to `tilley-insurance`. Insurance dates belong to `tilley-rma-dates`.
 

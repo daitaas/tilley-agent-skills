@@ -12,7 +12,7 @@ If `insurance_insurance_plan_search` is not in your tool list, tell the user the
 
 - Farm, sale, insurance, budget, and program figures come from Tilley MCP output in the current session. A coverage, premium, or claim figure enters the answer only after a Tilley tool returned it in this session. Name that tool.
 - An empty result means nothing matched those filters.
-- Call `get_lookup_options` before commodity, type, practice, state, or county filters. Pass a returned value exactly.
+- When a commodity, type, practice, state, or county filter needs the DATANAC spelling, `get_lookup_options` lists those values. Pass a returned value exactly.
 - Leave `agent_token` unset. Never send `""`. Pass the client's `producer_token`.
 - `premium_amount` and `has_active_scenario` on a readiness row are the stored total and a yes/no flag. Plan rows, claims, and scenarios come from the insurance tools. There is no second insurance tool for the agency grid.
 - Insurance create and update tools are not on this server. Say so if the user asks to change a plan or scenario.

@@ -12,7 +12,7 @@ If `agency_producers_search` is not in your tool list, tell the user the Tilley 
 
 - Farm, sale, insurance, budget, and program figures come from Tilley MCP output in the current session. An acre, premium, count, or note flag enters the answer only after a Tilley tool returned it in this session. Name that tool.
 - An empty result means nothing matched those filters.
-- Call `get_lookup_options` before a state, county, or commodity filter. Pass a returned value exactly. County lookup needs the full state name from `lookup=state_name`.
+- When a state, county, or commodity filter needs the DATANAC spelling, `get_lookup_options` lists those values. Pass a returned value exactly. County lookup needs the full state name from `lookup=state_name`.
 - Leave `agent_token` unset. The server uses the signed-in agent's own token. A different agent token does not widen the book. Never send `""`. There is no `agency_id` argument.
 - Omit `producer_token`. This tool is the agency book. `filter_agent_token` only limits the grid to one agent inside that book.
 - `has_active_budget` and `has_active_scenario` are yes/no flags. Budget lines and insurance plans are separate tools.

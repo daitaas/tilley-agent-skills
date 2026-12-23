@@ -12,7 +12,7 @@ If `budget_enterprise_budget_search` is not in your tool list, tell the user the
 
 - Farm, sale, insurance, budget, and program figures come from Tilley MCP output in the current session. A budget figure enters the answer only after a Tilley tool returned it in this session. Name that tool.
 - An empty result means nothing matched those filters.
-- Call `get_lookup_options` before commodity, type, practice, state, or county filters. Pass a returned value exactly. Budget rows use `state_name` and `county_name`.
+- When a commodity, type, practice, state, or county filter needs the DATANAC spelling, `get_lookup_options` lists those values. Pass a returned value exactly. Budget rows use `state_name` and `county_name`.
 - Leave `agent_token` unset. Never send `""`. Pass the client's `producer_token`.
 - `has_active_budget` on a readiness row is only yes or no. It is not the budget. There is no agency-wide budget tool.
 - Writes exist on the budget tools. Ask the user to confirm the exact change before any `*_update` call.

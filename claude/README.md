@@ -33,4 +33,6 @@ Farm, sale, insurance, budget, and program figures come from Tilley connector ou
 
 The plugin connects to one server, `https://mcp.farmtilley.com/`, which Daitaas runs. Claude sends it the search terms and filters for your question. The financial interview also sends the account names and amounts you enter, one section at a time, and keeps them in the interview session. Budget updates send the values you confirm. The plugin contains no scripts or hooks and installs no packages.
 
+`document_transform_base_acres` sends the supplied Base Acres text to OpenAI, which writes the transformed JSON. `search_web` sends the query to Perplexity Search, which returns ranked public URLs and snippets.
+
 See the [Daitaas privacy policy](https://tilleyag.com/privacy-policy) for how Daitaas handles data.

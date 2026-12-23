@@ -12,7 +12,7 @@ If `futures` is not in your tool list, tell the user the Tilley connector is not
 
 - A price enters the answer only after `futures` returned it in this session. Name that tool.
 - An empty result means nothing matched those filters.
-- Call `get_lookup_options` before commodity, state, or county, and pass a returned value exactly. County lookup needs the full state name from `lookup=state_name`.
+- When commodity, state, or county needs the DATANAC spelling, `get_lookup_options` lists those values. Pass a returned value exactly. County lookup needs the full state name from `lookup=state_name`.
 - `symbol_year` is the calendar year unless the user names a different year.
 - Pass `commodity_name`, `location_state_name`, and `location_county_name`. Leave `type_name` and `practice_name` unset unless the user named them.
 - The result is one snapshot for the projected contract and one for the harvest contract. Report last, close, symbol, and trade timestamp for each. A rise or fall across days is not in the result. Say so when they asked for a trend.

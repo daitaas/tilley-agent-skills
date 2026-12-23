@@ -12,7 +12,7 @@ If `agency_producers_summary_search` is not in your tool list, tell the user the
 
 - Farm, sale, insurance, budget, and program figures come from Tilley MCP output in the current session. A count or acre total enters the answer only after a Tilley tool returned it in this session. Name that tool.
 - An empty result means nothing matched those filters.
-- Call `get_lookup_options` before a state, county, or commodity filter. Pass a returned value exactly. County lookup needs the full state name from `lookup=state_name`.
+- When a state, county, or commodity filter needs the DATANAC spelling, `get_lookup_options` lists those values. Pass a returned value exactly. County lookup needs the full state name from `lookup=state_name`.
 - Leave `agent_token` unset. The server uses the signed-in agent's own token. Never send `""`. There is no `agency_id` argument and no agent filter. Totals always cover the whole book for those filters.
 - Do not add readiness rows to recompute these totals.
 

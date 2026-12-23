@@ -12,7 +12,7 @@ If `budget_enterprise_budget_search` is not in your tool list, tell the user the
 
 - A budget figure enters the answer only after a Tilley tool returned it in this session. Name that tool.
 - An empty result means nothing matched those filters.
-- Call `get_lookup_options` before commodity, type, practice, state, or county filters. Pass a value from that list exactly. Budget rows use `state_name` and `county_name` (the farm tools call the same place `location_state_name` and `location_county_name`).
+- When a commodity, type, practice, state, or county filter needs the DATANAC spelling, `get_lookup_options` lists those values. Pass a returned value exactly. Budget rows use `state_name` and `county_name` (the farm tools call the same place `location_state_name` and `location_county_name`).
 - Signed-in producer: omit `producer_token` and `agent_token` on a search. Agent or broker: pass the client's `producer_token` from `client_search` (see `tilley-clients`) and leave `agent_token` unset on a search. Never send `""`.
 - Only an Enterprise Budget with `status` active feeds insurance, marketing, and ARC/PLC.
 - Writes: ask the user to confirm the exact change, then call the update with every parameter. `budget_enterprise_budget_update` and `budget_cost_of_production_update` are one flat row each. Null only for a deliberate blank. `budget_line_item_update` and `budget_line_item_detail_update` stay one bulk JSON array each. Do not paste the field list. The tool schema is the input spec. Read that row back with the matching search.

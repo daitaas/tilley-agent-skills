@@ -13,7 +13,7 @@ If `marketing_position_summary_search` is not in your tool list, tell the user t
 - A sale, bushel, price, or position figure enters the answer only after a Tilley tool returned it in this session. Name that tool.
 - An empty result means nothing matched those filters.
 - Keep the sale category the row returned: cash, HTA, basis, futures, or OTC. Do not relabel one category as another.
-- Call `get_lookup_options` before a `commodity_name` filter and pass a value from that list exactly.
+- When a `commodity_name` filter needs the DATANAC spelling, `get_lookup_options` lists those values. Pass a returned value exactly.
 - Signed-in producer: omit `producer_token` and `agent_token`. Agent or broker: pass the client's `producer_token` from `client_search` (see `tilley-clients`) and leave `agent_token` unset. Never send `""`.
 - `marketing_position_summary_search` takes production from the Active Enterprise Budget. Blank production means no Active budget for that year, not zero bushels.
 - Sale, buyer, and crop-profile create/update tools are not on this server. Say so if the user asks to book or edit a sale.
