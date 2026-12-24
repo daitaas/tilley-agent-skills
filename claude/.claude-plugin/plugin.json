@@ -1,8 +1,8 @@
 {
   "name": "farmtilley-skills",
   "displayName": "Tilley",
-  "version": "1.1.0",
-  "description": "Work with your Tilley farm records, grain marketing, crop insurance, budgets, and agency client book from Claude.",
+  "version": "1.1.1",
+  "description": "Work with your Tilley farm records, grain marketing, crop insurance, budgets, and agency client book from Claude. After sign-in it can send email to your own address. These tools can perform updates or deletes: budget_enterprise_budget_update, budget_cost_of_production_update, budget_line_item_update, budget_line_item_detail_update, financial_interview_save.",
   "author": {
     "name": "Daitaas",
     "url": "https://github.com/daitaas"

@@ -27,6 +27,20 @@ Use the [Tilley connector](https://mcp.farmtilley.com/) and sign in with your Ti
 - [tilley-arc-plc](./skills/tilley-arc-plc/SKILL.md): Look up program elections and estimate ARC or PLC payments.
 - [tilley-budget](./skills/tilley-budget/SKILL.md): Review or update enterprise budgets and cost of production.
 
+## What the connector can do in your name
+
+After you sign in, Claude can use the Tilley server to act on the account you signed in with. Skills that change anything ask you to confirm first.
+
+- **Send.** `send_email_send` can send an email, with optional attachments, to the signed-in member's own address only. It cannot send to anyone else.
+- **Updates or deletes.** These tools can perform updates or deletes:
+  - `budget_enterprise_budget_update`
+  - `budget_cost_of_production_update`
+  - `budget_line_item_update`
+  - `budget_line_item_detail_update`
+  - `financial_interview_save`
+
+The connector does not pay, publish, or change who can see an account. Farm, insurance, marketing, and ARC/PLC create and update tools are not on this server.
+
 ## Data handling
 
 Farm, sale, insurance, budget, and program figures come from Tilley connector output in the current session. Claude uses the connector to access records available to your signed-in account. Skills that can make changes ask for confirmation first.
